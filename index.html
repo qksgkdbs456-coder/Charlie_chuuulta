@@ -82,11 +82,11 @@
         
         <!-- [1] 사용자 페이지 (신청서 작성) -->
         <div id="user-page" class="space-y-6 min-w-0">
-            <!-- 상/하반기 신청 마감 안내 배너 -->
+            <!-- 신청 오픈 / 허용 기간 / 마감일시 안내 배너 -->
             <div id="period-status-banner" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 space-y-1.5 min-w-0">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 min-w-0">
-                        <span id="period-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span id="period-status-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
                         <span id="period-status-text" class="truncate">출타 신청 접수 상태 확인 중...</span>
                     </div>
                     <span id="period-badge-text" class="text-[11px] font-bold text-slate-500 shrink-0"></span>
@@ -97,7 +97,7 @@
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 min-w-0">
                 <div class="border-b border-slate-100 pb-3 mb-5">
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900">출타 신청서 작성</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">휴가, 외출, 외박, 면회 신청을 위한 양식입니다. 신청 즉시 실시간 반영됩니다.</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">휴가, 외출, 외박, 면회 신청을 위한 양식입니다. 관리자가 열어둔 기간에만 신청할 수 있습니다.</p>
                 </div>
                 
                 <form id="leave-form" onsubmit="handleFormSubmit(event)" class="space-y-4 min-w-0">
@@ -203,10 +203,10 @@
                         <textarea id="leave-reason" rows="2" oninput="saveDraftForm()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="사유 또는 휴가 종류 입력"></textarea>
                     </div>
 
-                    <!-- 전우조 동행 섹션 -->
+                    <!-- 전우조 동행 섹션 (제출 시 개별로 분리 저장, 복사 탭에서만 묶음) -->
                     <div id="buddy-section" class="hidden p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 min-w-0">
                         <div class="flex justify-between items-center">
-                            <h3 class="text-xs font-bold text-slate-700"><i class="fa-solid fa-users text-emerald-600"></i> 전우조 동행인원 입력</h3>
+                            <h3 class="text-xs font-bold text-slate-700"><i class="fa-solid fa-users text-emerald-600"></i> 전우조 동행인원 입력 <span class="text-[10px] font-normal text-slate-500">(제출 후 개별 관리)</span></h3>
                             <button type="button" onclick="addBuddyField()" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">+ 추가</button>
                         </div>
                         <div id="buddy-list" class="space-y-2"></div>
@@ -234,7 +234,7 @@
                 <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-emerald-600"></i> 관리자 페이지
                 </h2>
-                <p class="text-xs text-slate-500 mt-1">부대 정원·출발일 기준 상/하반기 마감일 설정, 비밀번호 변경 및 카테고리별 독립 복사 양식을 관리합니다. (달력에서 출타자 선택 시 최강 지정·해제 및 삭제 가능)</p>
+                <p class="text-xs text-slate-500 mt-1">신청 오픈/마감 및 허용 출발일 기간 설정, 부대 정원, 비밀번호 변경, 카테고리별 복사 양식을 관리합니다.</p>
             </div>
 
             <!-- 관리자 기능 전환 탭 버튼 -->
@@ -249,23 +249,29 @@
 
             <!-- TAB A: 부대 정원 및 설정 -->
             <div id="admin-subtab-settings" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6 space-y-5 min-w-0">
-                <!-- 출발일 기준 상반기(1~18일) / 하반기(19~말일) 마감일 설정 -->
+                <!-- 관리자 직접 오픈 + 지정 날짜 기간 + 마감일시 설정 -->
                 <div class="p-3 sm:p-4 bg-amber-50/70 rounded-xl border border-amber-200 space-y-3 min-w-0 overflow-hidden">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-xs sm:text-sm font-bold text-amber-950 leading-snug">출발일 기준 상반기(1~18일) / 하반기(19~말일) 마감일</h3>
-                        <label class="flex items-center gap-1 text-xs font-bold text-slate-700 cursor-pointer shrink-0">
-                            <input type="checkbox" id="set-deadline-enabled" onchange="toggleDeadlineInputs()"> 마감일 제한 적용
+                        <h3 class="text-xs sm:text-sm font-bold text-amber-950 leading-snug">출타 신청 오픈 및 허용 기간 설정</h3>
+                        <label class="flex items-center gap-1.5 text-xs font-bold text-emerald-800 cursor-pointer shrink-0">
+                            <input type="checkbox" id="set-application-open" onchange="toggleOpenInputs()"> 출타 신청 오픈
                         </label>
                     </div>
-                    <p class="text-[11px] text-slate-600">출발일이 매월 1~18일이면 상반기 마감일, 출발일이 19~말일(예: 31일)이면 하반기 마감일을 적용합니다.</p>
-                    <div id="deadline-inputs-box" class="space-y-2.5 pt-1 min-w-0">
-                        <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
-                            <label class="block text-xs font-bold text-emerald-800">상반기 출발 (매월 1~18일) 마감일시</label>
-                            <input type="datetime-local" id="set-first-half-deadline" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
+                    <p class="text-[11px] text-slate-600"><strong>출타 신청 오픈</strong>을 체크해 저장하지 않으면 일반 사용자는 신청할 수 없습니다. 아래에 지정한 <strong>출발일 범위</strong>와 <strong>마감일시</strong> 이내의 신청만 허용됩니다.</p>
+                    <div id="open-inputs-box" class="space-y-2.5 pt-1 min-w-0">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
+                            <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
+                                <label class="block text-xs font-bold text-emerald-800">허용 출발일 시작</label>
+                                <input type="date" id="set-open-start-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
+                                <label class="block text-xs font-bold text-blue-800">허용 출발일 종료</label>
+                                <input type="date" id="set-open-end-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                            </div>
                         </div>
                         <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
-                            <label class="block text-xs font-bold text-blue-800">하반기 출발 (매월 19~말일) 마감일시</label>
-                            <input type="datetime-local" id="set-second-half-deadline" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
+                            <label class="block text-xs font-bold text-rose-700">신청 마감일시</label>
+                            <input type="datetime-local" id="set-deadline-at" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
                         </div>
                     </div>
                 </div>
@@ -305,7 +311,7 @@
                 </div>
             </div>
 
-            <!-- TAB B: 출타자 정보 복사 (10개 세부 카테고리 + 동일인 묶음 정렬) -->
+            <!-- TAB B: 출타자 정보 복사 (11개 세부 카테고리 + 동일인/전우조 묶음 정렬) -->
             <div id="admin-subtab-copy" class="hidden space-y-4 min-w-0">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3 min-w-0">
                     <div class="flex flex-wrap justify-between items-center gap-2">
@@ -313,25 +319,25 @@
                             <button onclick="changeAdminCopyMonth(-1)" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-50">
                                 <i class="fa-solid fa-chevron-left"></i> 이전
                             </button>
-                            <span id="admin-copy-month-label" class="text-sm font-black text-slate-800 px-2 min-w-[100px] text-center">2026년 11월</span>
+                            <span id="admin-copy-month-label" class="text-sm font-black text-slate-800 px-2 min-w-[100px] text-center">2026년 12월</span>
                             <button onclick="changeAdminCopyMonth(1)" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-50">
                                 다음 <i class="fa-solid fa-chevron-right"></i>
                             </button>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <select id="copy-sort-mode" onchange="generateCategoryCopyTexts()" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold bg-white">
-                                <option value="date_grouped">날짜 빠른순 (동일인 묶음)</option>
-                                <option value="name_grouped">이름순 (동일인 묶음)</option>
+                                <option value="date_grouped">날짜 빠른순 (묶음)</option>
+                                <option value="name_grouped">이름순 (묶음)</option>
                             </select>
                             <button onclick="toggleAdminCopyAllMonths()" id="admin-copy-all-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold">
                                 전체 기간
                             </button>
                         </div>
                     </div>
-                    <p class="text-[11px] text-slate-500">10개 세부 카테고리별 양식이며, 동일 신청자 내역은 한데 모아서 출력됩니다.</p>
+                    <p class="text-[11px] text-slate-500">전우조는 개별로 관리·경쟁하지만, 복사 양식에서는 같은 그룹(`buddyGroupId`)끼리 기존처럼 한 블록으로 묶어 출력됩니다.</p>
                 </div>
 
-                <!-- 10개 세부 카테고리 탭 -->
+                <!-- 세부 카테고리 탭 -->
                 <div id="copy-category-tabs" class="flex flex-wrap gap-1.5 bg-slate-200/80 p-1.5 rounded-xl"></div>
 
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3 min-w-0">
@@ -355,9 +361,10 @@
             totalTroops: 100,
             totalRate: 20,
             vacationRate: 15,
-            deadlineEnabled: false,
-            firstHalfDeadline: '',
-            secondHalfDeadline: ''
+            applicationOpen: false, // 기본값 잠금: 관리자가 직접 열어줘야 신청 가능
+            openStartDate: '',      // 허용 출발일 시작 (YYYY-MM-DD)
+            openEndDate: '',        // 허용 출발일 종료 (YYYY-MM-DD)
+            deadlineAt: ''          // 신청 마감일시 (YYYY-MM-DDTHH:mm)
         };
         let adminPassword = localStorage.getItem('chulta_admin_pw') || '1234';
         let leaves = [];
@@ -370,7 +377,7 @@
         let currentCategoryTab = '휴가';
 
         const SUB_TYPE_OPTIONS = {
-            '외출': ['평일면회외출', '평일전우조외출', '주말면회외출', '주말전우조외출'],
+            '외출': ['평일면회외출', '평일전우조외출', '주말면회외출', '주말전우조외출', '특별외출'],
             '외박': ['신병위로외박', '주말면회외박', '주말전우조외박', '특별외박']
         };
 
@@ -381,6 +388,7 @@
             '평일전우조외출',
             '주말면회외출',
             '주말전우조외출',
+            '특별외출',
             '주말면회외박',
             '주말전우조외박',
             '특별외박',
@@ -426,25 +434,20 @@
         }
 
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
-                refreshLatestServerData();
-            }
+            if (document.visibilityState === 'visible') refreshLatestServerData();
         });
-        window.addEventListener('pageshow', () => {
-            refreshLatestServerData();
-        });
-        window.addEventListener('focus', () => {
-            refreshLatestServerData();
-        });
+        window.addEventListener('pageshow', () => refreshLatestServerData());
+        window.addEventListener('focus', () => refreshLatestServerData());
 
         function applySettingsObject(data) {
             if (!data) return;
             if (data.totalTroops !== undefined) settings.totalTroops = data.totalTroops;
             if (data.totalRate !== undefined) settings.totalRate = data.totalRate;
             if (data.vacationRate !== undefined) settings.vacationRate = data.vacationRate;
-            if (data.deadlineEnabled !== undefined) settings.deadlineEnabled = data.deadlineEnabled;
-            if (data.firstHalfDeadline !== undefined) settings.firstHalfDeadline = data.firstHalfDeadline;
-            if (data.secondHalfDeadline !== undefined) settings.secondHalfDeadline = data.secondHalfDeadline;
+            if (data.applicationOpen !== undefined) settings.applicationOpen = !!data.applicationOpen;
+            if (data.openStartDate !== undefined) settings.openStartDate = data.openStartDate || '';
+            if (data.openEndDate !== undefined) settings.openEndDate = data.openEndDate || '';
+            if (data.deadlineAt !== undefined) settings.deadlineAt = data.deadlineAt || '';
             if (data.adminPassword !== undefined) {
                 adminPassword = data.adminPassword;
                 localStorage.setItem('chulta_admin_pw', adminPassword);
@@ -459,9 +462,9 @@
             if (!document.getElementById('end-date').value) document.getElementById('end-date').value = today;
         }
 
-        function toggleDeadlineInputs() {
-            const enabled = !!document.getElementById('set-deadline-enabled')?.checked;
-            const box = document.getElementById('deadline-inputs-box');
+        function toggleOpenInputs() {
+            const enabled = !!document.getElementById('set-application-open')?.checked;
+            const box = document.getElementById('open-inputs-box');
             if (!box) return;
             if (enabled) box.classList.remove('opacity-50', 'pointer-events-none');
             else box.classList.add('opacity-50', 'pointer-events-none');
@@ -471,47 +474,52 @@
             const troopsInput = document.getElementById('set-troops');
             const totalRateInput = document.getElementById('set-total-rate');
             const vacRateInput = document.getElementById('set-vacation-rate');
-            const enabledInput = document.getElementById('set-deadline-enabled');
-            const firstHalfInput = document.getElementById('set-first-half-deadline');
-            const secondHalfInput = document.getElementById('set-second-half-deadline');
+            const openInput = document.getElementById('set-application-open');
+            const openStartInput = document.getElementById('set-open-start-date');
+            const openEndInput = document.getElementById('set-open-end-date');
+            const deadlineInput = document.getElementById('set-deadline-at');
 
             if (troopsInput) troopsInput.value = settings.totalTroops;
             if (totalRateInput) totalRateInput.value = settings.totalRate;
             if (vacRateInput) vacRateInput.value = settings.vacationRate;
-            if (enabledInput) enabledInput.checked = !!settings.deadlineEnabled;
-            if (firstHalfInput) firstHalfInput.value = settings.firstHalfDeadline || '';
-            if (secondHalfInput) secondHalfInput.value = settings.secondHalfDeadline || '';
-            toggleDeadlineInputs();
+            if (openInput) openInput.checked = !!settings.applicationOpen;
+            if (openStartInput) openStartInput.value = settings.openStartDate || '';
+            if (openEndInput) openEndInput.value = settings.openEndDate || '';
+            if (deadlineInput) deadlineInput.value = settings.deadlineAt || '';
+            toggleOpenInputs();
         }
 
-        // 출발일(startDate)의 일(day) 기준으로 상반기(1~18일) / 하반기(19~말일) 판별
-        function isFirstHalfByDeparture(startDateStr) {
-            if (!startDateStr) return true;
-            const parts = startDateStr.split('-');
-            if (parts.length < 3) return true;
-            const day = parseInt(parts[2], 10);
-            return day <= 18;
-        }
-
+        // 관리자가 직접 열어준 상태 + 허용 출발일 기간 + 마감일시 기준으로 제출 가능 여부 판별
         function checkSubmissionAllowed(startDateStr) {
             if (isAdmin) return { allowed: true, reason: '' };
-            if (!settings.deadlineEnabled) return { allowed: true, reason: '' };
 
-            const now = new Date();
-            const isFirstHalf = isFirstHalfByDeparture(startDateStr);
+            if (!settings.applicationOpen) {
+                return {
+                    allowed: false,
+                    reason: '현재 관리자가 출타 신청을 열어두지 않았습니다. 오픈 후 신청해 주세요.'
+                };
+            }
 
-            if (isFirstHalf) {
-                if (settings.firstHalfDeadline && now > new Date(settings.firstHalfDeadline)) {
+            if (settings.openStartDate && startDateStr < settings.openStartDate) {
+                return {
+                    allowed: false,
+                    reason: `출발일은 ${settings.openStartDate} 이후여야 신청할 수 있습니다.`
+                };
+            }
+
+            if (settings.openEndDate && startDateStr > settings.openEndDate) {
+                return {
+                    allowed: false,
+                    reason: `출발일은 ${settings.openEndDate} 이전이어야 신청할 수 있습니다.`
+                };
+            }
+
+            if (settings.deadlineAt) {
+                const now = new Date();
+                if (now > new Date(settings.deadlineAt)) {
                     return {
                         allowed: false,
-                        reason: `상반기(출발일 1~18일) 신청 마감일시(${settings.firstHalfDeadline.replace('T', ' ')})가 지났습니다.`
-                    };
-                }
-            } else {
-                if (settings.secondHalfDeadline && now > new Date(settings.secondHalfDeadline)) {
-                    return {
-                        allowed: false,
-                        reason: `하반기(출발일 19~말일) 신청 마감일시(${settings.secondHalfDeadline.replace('T', ' ')})가 지났습니다.`
+                        reason: `출타 신청 마감일시(${settings.deadlineAt.replace('T', ' ')})가 지났습니다.`
                     };
                 }
             }
@@ -526,30 +534,30 @@
             const details = document.getElementById('period-detail-lines');
             if (!dot || !text || !badge || !details) return;
 
-            if (!settings.deadlineEnabled) {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
-                text.textContent = '출타 신청 상시 접수 중';
-                badge.textContent = '마감일 제한 없음';
-                details.innerHTML = '';
+            if (!settings.applicationOpen) {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+                text.textContent = '출타 신청이 닫혀 있습니다';
+                badge.textContent = isAdmin ? '관리자 권한' : '신청 불가';
+                details.innerHTML = '<div>• 관리자가 신청 기간을 열어줘야 신청서를 제출할 수 있습니다.</div>';
                 return;
             }
 
             const now = new Date();
-            const dl1Str = settings.firstHalfDeadline ? settings.firstHalfDeadline.replace('T', ' ') : '미지정';
-            const dl2Str = settings.secondHalfDeadline ? settings.secondHalfDeadline.replace('T', ' ') : '미지정';
-            const firstClosed = settings.firstHalfDeadline && now > new Date(settings.firstHalfDeadline);
-            const secondClosed = settings.secondHalfDeadline && now > new Date(settings.secondHalfDeadline);
+            const rangeText = (settings.openStartDate || settings.openEndDate)
+                ? `${settings.openStartDate || '제한없음'} ~ ${settings.openEndDate || '제한없음'}`
+                : '전체 날짜';
+            const dlStr = settings.deadlineAt ? settings.deadlineAt.replace('T', ' ') : '미지정';
+            const isClosed = settings.deadlineAt && now > new Date(settings.deadlineAt);
 
-            dot.className = `w-2.5 h-2.5 rounded-full ${(firstClosed && secondClosed) ? 'bg-rose-500' : 'bg-emerald-500'} shrink-0`;
-            text.textContent = '출발일 기준 상·하반기 마감일 운영 중';
-            badge.textContent = isAdmin ? '관리자 권한' : '';
+            dot.className = `w-2.5 h-2.5 rounded-full ${isClosed ? 'bg-rose-500' : 'bg-emerald-500'} shrink-0`;
+            text.textContent = isClosed ? '출타 신청이 마감되었습니다' : '출타 신청 접수 중';
+            badge.textContent = isAdmin ? '관리자 권한' : (isClosed ? '접수 마감' : '접수 가능');
             details.innerHTML = `
-                <div>• 상반기 출발(1~18일) 마감: <strong class="${firstClosed ? 'text-rose-600' : 'text-slate-700'}">${dl1Str}</strong> ${firstClosed ? '(마감)' : ''}</div>
-                <div>• 하반기 출발(19~말일) 마감: <strong class="${secondClosed ? 'text-rose-600' : 'text-slate-700'}">${dl2Str}</strong> ${secondClosed ? '(마감)' : ''}</div>
+                <div>• 허용 출발일: <strong class="text-slate-700">${rangeText}</strong></div>
+                <div>• 신청 마감일시: <strong class="${isClosed ? 'text-rose-600' : 'text-slate-700'}">${dlStr}</strong></div>
             `;
         }
 
-        // 입력 폼 내용 실시간 로컬스토리지 저장
         function saveDraftForm() {
             const draft = {
                 name: document.getElementById('soldier-name').value,
@@ -572,7 +580,6 @@
             localStorage.setItem('chulta_form_draft', JSON.stringify(draft));
         }
 
-        // 로컬스토리지에서 임시 저장된 폼 불러오기
         function loadDraftForm() {
             const saved = localStorage.getItem('chulta_form_draft');
             if (saved) {
@@ -621,15 +628,9 @@
                 if (docSnap.exists()) {
                     applySettingsObject(docSnap.data());
                     recalculateCapacities();
-                    if (isAdmin) {
-                        generateCategoryCopyTexts();
-                    }
-                    if (document.getElementById('cal-grid')) {
-                        renderCalendarGrid();
-                    }
-                    if (currentOpenDetailDate && document.getElementById('sub-modal')) {
-                        openDayDetailModal(currentOpenDetailDate);
-                    }
+                    if (isAdmin) generateCategoryCopyTexts();
+                    if (document.getElementById('cal-grid')) renderCalendarGrid();
+                    if (currentOpenDetailDate && document.getElementById('sub-modal')) openDayDetailModal(currentOpenDetailDate);
                 }
             });
 
@@ -645,12 +646,8 @@
                     renderCopyCategoryTabs();
                     generateCategoryCopyTexts();
                 }
-                if (document.getElementById('cal-grid')) {
-                    renderCalendarGrid();
-                }
-                if (currentOpenDetailDate && document.getElementById('sub-modal')) {
-                    openDayDetailModal(currentOpenDetailDate);
-                }
+                if (document.getElementById('cal-grid')) renderCalendarGrid();
+                if (currentOpenDetailDate && document.getElementById('sub-modal')) openDayDetailModal(currentOpenDetailDate);
             });
         };
 
@@ -732,23 +729,24 @@
             }
         }
 
-        // 부대 정원, 상/하반기 마감일 및 출타율 설정 서버 저장
         async function saveAdminSettings() {
             settings.totalTroops = parseInt(document.getElementById('set-troops').value) || 100;
             settings.totalRate = parseFloat(document.getElementById('set-total-rate').value) || 20;
             settings.vacationRate = parseFloat(document.getElementById('set-vacation-rate').value) || 15;
-            settings.deadlineEnabled = !!document.getElementById('set-deadline-enabled').checked;
-            settings.firstHalfDeadline = document.getElementById('set-first-half-deadline').value || '';
-            settings.secondHalfDeadline = document.getElementById('set-second-half-deadline').value || '';
+            settings.applicationOpen = !!document.getElementById('set-application-open').checked;
+            settings.openStartDate = document.getElementById('set-open-start-date').value || '';
+            settings.openEndDate = document.getElementById('set-open-end-date').value || '';
+            settings.deadlineAt = document.getElementById('set-deadline-at').value || '';
 
             try {
                 await window.setDoc(window.doc(window.db, "config", "settings"), {
                     totalTroops: settings.totalTroops,
                     totalRate: settings.totalRate,
                     vacationRate: settings.vacationRate,
-                    deadlineEnabled: settings.deadlineEnabled,
-                    firstHalfDeadline: settings.firstHalfDeadline,
-                    secondHalfDeadline: settings.secondHalfDeadline,
+                    applicationOpen: settings.applicationOpen,
+                    openStartDate: settings.openStartDate,
+                    openEndDate: settings.openEndDate,
+                    deadlineAt: settings.deadlineAt,
                     adminPassword: adminPassword
                 }, { merge: true });
 
@@ -762,7 +760,6 @@
             }
         }
 
-        // 관리자 비밀번호 변경 서버 저장
         async function changeAdminPassword() {
             const newPw = document.getElementById('new-admin-pw').value.trim();
             if (!newPw) {
@@ -830,34 +827,6 @@
             if (cat === '휴가') return baseList.filter(l => l.type === '휴가');
             if (cat === '면회') return baseList.filter(l => l.type === '면회');
             return baseList.filter(l => l.subType === cat);
-        }
-
-        function sortLeavesGrouped(list, sortMode) {
-            const map = new Map();
-            list.forEach(item => {
-                const key = `${item.name || ''}_${item.serial || ''}`;
-                if (!map.has(key)) {
-                    map.set(key, {
-                        name: item.name || '',
-                        items: []
-                    });
-                }
-                map.get(key).items.push(item);
-            });
-
-            const groups = Array.from(map.values());
-            groups.forEach(g => {
-                g.items.sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
-                g.earliestDate = g.items[0]?.startDate || '';
-            });
-
-            if (sortMode === 'name_grouped') {
-                groups.sort((a, b) => a.name.localeCompare(b.name, 'ko') || a.earliestDate.localeCompare(b.earliestDate));
-            } else {
-                groups.sort((a, b) => a.earliestDate.localeCompare(b.earliestDate) || a.name.localeCompare(b.name, 'ko'));
-            }
-
-            return groups.flatMap(g => g.items);
         }
 
         function renderCopyCategoryTabs() {
@@ -938,6 +907,60 @@
             }
         }
 
+        // 전우조 카테고리에서는 buddyGroupId 기준으로 다시 묶어서 한 블록으로 출력
+        function buildCopyGroups(catList, cat, sortMode) {
+            if (cat.includes('전우조')) {
+                const map = new Map();
+                catList.forEach(item => {
+                    const key = item.buddyGroupId || item.firebaseId || String(item.id);
+                    if (!map.has(key)) map.set(key, []);
+                    map.get(key).push(item);
+                });
+
+                const groups = Array.from(map.values()).map(members => {
+                    members.sort((a, b) => (a.isBuddyLeader ? -1 : 1) - (b.isBuddyLeader ? -1 : 1));
+                    const lead = members[0];
+                    return {
+                        members,
+                        lead,
+                        earliestDate: lead.startDate || '',
+                        name: lead.name || ''
+                    };
+                });
+
+                if (sortMode === 'name_grouped') {
+                    groups.sort((a, b) => a.name.localeCompare(b.name, 'ko') || a.earliestDate.localeCompare(b.earliestDate));
+                } else {
+                    groups.sort((a, b) => a.earliestDate.localeCompare(b.earliestDate) || a.name.localeCompare(b.name, 'ko'));
+                }
+                return groups;
+            }
+
+            const map = new Map();
+            catList.forEach(item => {
+                const key = `${item.name || ''}_${item.serial || ''}`;
+                if (!map.has(key)) map.set(key, []);
+                map.get(key).push(item);
+            });
+
+            const groups = Array.from(map.values()).map(items => {
+                items.sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+                return {
+                    members: items,
+                    lead: items[0],
+                    earliestDate: items[0]?.startDate || '',
+                    name: items[0]?.name || ''
+                };
+            });
+
+            if (sortMode === 'name_grouped') {
+                groups.sort((a, b) => a.name.localeCompare(b.name, 'ko') || a.earliestDate.localeCompare(b.earliestDate));
+            } else {
+                groups.sort((a, b) => a.earliestDate.localeCompare(b.earliestDate) || a.name.localeCompare(b.name, 'ko'));
+            }
+            return groups;
+        }
+
         function generateCategoryCopyTexts() {
             const titleElem = document.getElementById('category-copy-title');
             const textareaElem = document.getElementById('category-copy-textarea');
@@ -945,81 +968,97 @@
 
             const sortMode = document.getElementById('copy-sort-mode')?.value || 'date_grouped';
             const baseList = getFilteredLeavesForCopy();
-            const catList = sortLeavesGrouped(getLeavesByCategory(baseList, currentCategoryTab), sortMode);
+            const catList = getLeavesByCategory(baseList, currentCategoryTab);
+            const groups = buildCopyGroups(catList, currentCategoryTab, sortMode);
 
             titleElem.innerText = `[${currentCategoryTab}] 복사 양식`;
 
-            const blocks = catList.map(l => {
-                if (currentCategoryTab === '휴가') {
-                    let lines = [
-                        '[휴가]',
-                        `${l.rank} ${l.name} ${l.serial}`,
-                        `휴가일자: ${formatDotDateRange(l.startDate, l.endDate)}`,
-                        `휴가종류: ${l.reason || ''}`,
-                        `행선지: ${l.destination || ''}`,
-                        `연락처: ${l.phone || ''}`
-                    ];
-                    appendTmoLines(lines, l);
-                    return lines.join('\n');
-                }
+            const blocks = [];
 
-                if (currentCategoryTab === '신병위로외박') {
-                    let lines = [
-                        '[신병위로외박]',
-                        `${l.rank} ${l.name} ${l.serial}`,
-                        `휴가일자: ${formatDotDateRange(l.startDate, l.endDate)}`,
-                        `행선지: ${l.destination || ''}`,
-                        `연락처: ${l.phone || ''}`
-                    ];
-                    appendTmoLines(lines, l);
-                    return lines.join('\n');
-                }
-
-                if (currentCategoryTab === '면회') {
-                    let visitors = l.visitors || [];
-                    let visitorLines = visitors.map(v => `${v.name}${v.relation ? '(' + v.relation + ')' : ''}${v.phone ? '(' + v.phone + ')' : ''}`);
-                    let birthLines = visitors.map(v => {
-                        let namePart = v.name || '';
-                        let relPart = v.relation ? `(${v.relation})` : '';
-                        let birthPart = `(${v.birth || ''})`;
-                        return `${namePart}${relPart}${birthPart}`;
-                    });
-                    let address = visitors.length > 0 ? (visitors.find(v => v.address)?.address || visitors[0].address || '') : '';
-
-                    return `[면회]\n${formatSlashDate(l.startDate)}\n면회자: ${l.rank} ${l.name} ${l.serial}\n(${l.phone || ''})\n면회객:\n${visitorLines.join('\n')}\n주소:${address}\n면회객 생년월일:\n${birthLines.join('\n')}`;
-                }
-
-                const isOuting = l.type === '외출';
-                const dateLine = isOuting
-                    ? `외출일자: ${formatShortDate(l.startDate)}`
-                    : `외박일자: ${formatShortDate(l.startDate)} ~ ${formatShortDate(l.endDate)}`;
-
-                let lines = [`[${currentCategoryTab}]`];
-
+            groups.forEach(g => {
                 if (currentCategoryTab.includes('전우조')) {
-                    lines.push(`${l.rank} ${l.name} ${l.serial}`);
-                    (l.buddies || []).forEach(b => lines.push(`${b.rank} ${b.name} ${b.serial}`));
-                    lines.push(dateLine);
-                    lines.push(`행선지: ${l.destination || ''}`);
-                    if (!isOuting && l.accommodation) lines.push(`숙소: ${l.accommodation}`);
-                    lines.push(`${l.name}: ${l.phone || ''}`);
-                    (l.buddies || []).forEach(b => lines.push(`${b.name}: ${b.phone || ''}`));
-                } else {
-                    const visitors = l.visitors || [];
-                    const vNames = visitors.map(v => `${v.name || ''}(${v.relation || ''})`).join(', ');
-                    const vPhones = visitors.map(v => v.phone || '').join(', ');
+                    const lead = g.lead;
+                    const isOuting = lead.type === '외출';
+                    const dateLine = isOuting
+                        ? `외출일자: ${formatShortDate(lead.startDate)}`
+                        : `외박일자: ${formatShortDate(lead.startDate)} ~ ${formatShortDate(lead.endDate)}`;
 
-                    lines.push(`${l.rank} ${l.name} ${l.serial}`);
-                    lines.push(`연락처 : ${l.phone || ''}`);
+                    let lines = [`[${currentCategoryTab}]`];
+                    const allMembers = [...g.members];
+                    g.members.forEach(m => {
+                        if (Array.isArray(m.buddies) && m.buddies.length > 0) {
+                            m.buddies.forEach(b => {
+                                if (b.name && b.name.trim() !== '') allMembers.push(b);
+                            });
+                        }
+                    });
+
+                    allMembers.forEach(m => lines.push(`${m.rank || ''} ${m.name || ''} ${m.serial || ''}`.trim()));
                     lines.push(dateLine);
-                    lines.push(`면회객 : ${vNames}`);
-                    lines.push(`면회객 연락처 : ${vPhones}`);
-                    lines.push(`행선지 : ${l.destination || ''}`);
-                    if (!isOuting && l.accommodation) lines.push(`숙소 : ${l.accommodation}`);
+                    lines.push(`행선지: ${lead.destination || ''}`);
+                    if (!isOuting && lead.accommodation) lines.push(`숙소: ${lead.accommodation}`);
+                    allMembers.forEach(m => lines.push(`${m.name || ''}: ${m.phone || ''}`));
+                    appendReasonIfPresent(lines, lead);
+                    blocks.push(lines.join('\n'));
+                    return;
                 }
 
-                appendReasonIfPresent(lines, l);
-                return lines.join('\n');
+                g.members.forEach(l => {
+                    if (currentCategoryTab === '휴가') {
+                        let lines = [
+                            '[휴가]',
+                            `${l.rank} ${l.name} ${l.serial}`,
+                            `휴가일자: ${formatDotDateRange(l.startDate, l.endDate)}`,
+                            `휴가종류: ${l.reason || ''}`,
+                            `행선지: ${l.destination || ''}`,
+                            `연락처: ${l.phone || ''}`
+                        ];
+                        appendTmoLines(lines, l);
+                        blocks.push(lines.join('\n'));
+                    } else if (currentCategoryTab === '신병위로외박') {
+                        let lines = [
+                            '[신병위로외박]',
+                            `${l.rank} ${l.name} ${l.serial}`,
+                            `휴가일자: ${formatDotDateRange(l.startDate, l.endDate)}`,
+                            `행선지: ${l.destination || ''}`,
+                            `연락처: ${l.phone || ''}`
+                        ];
+                        appendTmoLines(lines, l);
+                        blocks.push(lines.join('\n'));
+                    } else if (currentCategoryTab === '면회') {
+                        let visitors = l.visitors || [];
+                        let visitorLines = visitors.map(v => `${v.name}${v.relation ? '(' + v.relation + ')' : ''}${v.phone ? '(' + v.phone + ')' : ''}`);
+                        let birthLines = visitors.map(v => {
+                            let namePart = v.name || '';
+                            let relPart = v.relation ? `(${v.relation})` : '';
+                            let birthPart = `(${v.birth || ''})`;
+                            return `${namePart}${relPart}${birthPart}`;
+                        });
+                        let address = visitors.length > 0 ? (visitors.find(v => v.address)?.address || visitors[0].address || '') : '';
+                        blocks.push(`[면회]\n${formatSlashDate(l.startDate)}\n면회자: ${l.rank} ${l.name} ${l.serial}\n(${l.phone || ''})\n면회객:\n${visitorLines.join('\n')}\n주소:${address}\n면회객 생년월일:\n${birthLines.join('\n')}`);
+                    } else {
+                        const isOuting = l.type === '외출';
+                        const dateLine = isOuting
+                            ? `외출일자: ${formatShortDate(l.startDate)}`
+                            : `외박일자: ${formatShortDate(l.startDate)} ~ ${formatShortDate(l.endDate)}`;
+                        const visitors = l.visitors || [];
+                        const vNames = visitors.map(v => `${v.name || ''}(${v.relation || ''})`).join(', ');
+                        const vPhones = visitors.map(v => v.phone || '').join(', ');
+
+                        let lines = [
+                            `[${currentCategoryTab}]`,
+                            `${l.rank} ${l.name} ${l.serial}`,
+                            `연락처 : ${l.phone || ''}`,
+                            dateLine,
+                            `면회객 : ${vNames}`,
+                            `면회객 연락처 : ${vPhones}`,
+                            `행선지 : ${l.destination || ''}`
+                        ];
+                        if (!isOuting && l.accommodation) lines.push(`숙소 : ${l.accommodation}`);
+                        appendReasonIfPresent(lines, l);
+                        blocks.push(lines.join('\n'));
+                    }
+                });
             });
 
             textareaElem.value = blocks.length > 0 ? blocks.join('\n\n') : '';
@@ -1034,7 +1073,7 @@
                 <div class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-3 sm:p-4">
                     <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[92vh] flex flex-col">
                         <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
-                            <h3 id="cal-title" class="text-base sm:text-lg font-bold text-slate-900">2026년 11월 출타 현황</h3>
+                            <h3 id="cal-title" class="text-base sm:text-lg font-bold text-slate-900">2026년 12월 출타 현황</h3>
                             <div class="flex gap-1.5">
                                 <button onclick="changeCalMonth(-1)" class="px-2.5 py-1 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-50"><i class="fa-solid fa-chevron-left"></i> 이전</button>
                                 <button onclick="changeCalMonth(1)" class="px-2.5 py-1 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-50">다음 <i class="fa-solid fa-chevron-right"></i></button>
@@ -1072,40 +1111,22 @@
 
             for (let d = 1; d <= lastDate; d++) {
                 const dStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                
                 const active = leaves.filter(l => l.startDate <= dStr && l.endDate >= dStr);
-                
-                const approvedCount = active
-                    .filter(l => l.status === '승인')
-                    .reduce((sum, l) => sum + getLeaveHeadcount(l), 0);
-
-                const vacCount = active
-                    .filter(l => l.status === '승인' && l.type === '휴가')
-                    .reduce((sum, l) => sum + getLeaveHeadcount(l), 0);
-
-                const standbyCount = active
-                    .filter(l => l.status === '대기(초과)')
-                    .reduce((sum, l) => sum + getLeaveHeadcount(l), 0);
+                const approvedCount = active.filter(l => l.status === '승인').reduce((sum, l) => sum + getLeaveHeadcount(l), 0);
+                const vacCount = active.filter(l => l.status === '승인' && l.type === '휴가').reduce((sum, l) => sum + getLeaveHeadcount(l), 0);
+                const standbyCount = active.filter(l => l.status === '대기(초과)').reduce((sum, l) => sum + getLeaveHeadcount(l), 0);
 
                 const cell = document.createElement('div');
                 cell.className = "aspect-square border border-slate-200/90 rounded-lg p-1 flex flex-col justify-between bg-white hover:border-emerald-500 hover:shadow-sm cursor-pointer transition";
                 cell.onclick = () => openDayDetailModal(dStr);
 
-                let summaryHtml = `
-                    <div class="space-y-0.5 text-center my-auto">
-                        <div class="text-[9px] sm:text-[10px] font-bold text-slate-700 bg-slate-100 rounded py-0.5 leading-none">
-                            총 ${approvedCount}명
-                        </div>
-                        <div class="text-[9px] sm:text-[10px] font-bold text-blue-600 bg-blue-50 rounded py-0.5 leading-none">
-                            휴가 ${vacCount}명
-                        </div>
-                        ${standbyCount > 0 ? `<div class="text-[8px] sm:text-[9px] font-bold text-red-500 leading-none">대기 ${standbyCount}명</div>` : ''}
-                    </div>
-                `;
-
                 cell.innerHTML = `
                     <div class="text-[10px] sm:text-xs font-bold text-slate-600">${d}</div>
-                    ${summaryHtml}
+                    <div class="space-y-0.5 text-center my-auto">
+                        <div class="text-[9px] sm:text-[10px] font-bold text-slate-700 bg-slate-100 rounded py-0.5 leading-none">총 ${approvedCount}명</div>
+                        <div class="text-[9px] sm:text-[10px] font-bold text-blue-600 bg-blue-50 rounded py-0.5 leading-none">휴가 ${vacCount}명</div>
+                        ${standbyCount > 0 ? `<div class="text-[8px] sm:text-[9px] font-bold text-red-500 leading-none">대기 ${standbyCount}명</div>` : ''}
+                    </div>
                     <div></div>
                 `;
                 grid.appendChild(cell);
@@ -1165,6 +1186,7 @@
                 listHtml = expandedItems.map(item => {
                     const isStandby = item.status === '대기(초과)';
                     const isStrong = item.priorityStrong;
+                    const isSpecial = item.type === '특별외박' || item.type === '특별외출';
 
                     const adminStrongBtn = isAdmin
                         ? `<button type="button" onclick="event.stopPropagation(); togglePriorityStrong('${item.firebaseId}', ${!isStrong}, '${item.rank} ${item.name}')"
@@ -1187,6 +1209,7 @@
                                     <span class="font-bold ${isStandby ? 'text-red-700' : 'text-slate-900'}">${item.rank} ${item.name}</span>
                                     <span class="text-slate-500 font-medium">(${item.type})</span>
                                     ${isStrong ? '<span class="bg-amber-100 text-amber-800 text-[10px] px-1.5 py-0.5 rounded font-bold">★ 최강</span>' : ''}
+                                    ${isSpecial && !isStrong ? '<span class="bg-slate-200 text-slate-600 text-[10px] px-1.5 py-0.5 rounded font-bold">최하위</span>' : ''}
                                     ${isStandby ? '<span class="bg-red-100 text-red-700 text-[10px] px-1.5 py-0.5 rounded font-bold">초과대기</span>' : ''}
                                 </div>
                                 <div class="flex items-center gap-1 shrink-0">
@@ -1210,9 +1233,7 @@
                             <h4 class="font-bold text-slate-900 text-sm">${dStr} 출타자 명단 (${expandedItems.length}명)</h4>
                             ${isAdmin ? '<span class="text-[11px] font-bold text-amber-600">관리자 제어 활성</span>' : ''}
                         </div>
-                        <div class="max-h-72 overflow-y-auto space-y-2">
-                            ${listHtml}
-                        </div>
+                        <div class="max-h-72 overflow-y-auto space-y-2">${listHtml}</div>
                         <button onclick="closeSubModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-xl text-xs font-bold">닫기</button>
                     </div>
                 </div>
@@ -1223,13 +1244,10 @@
             document.body.appendChild(div);
         }
 
-        // 관리자 전용: 출타율 최강 지정 및 해제
-        async function togglePriorityStrong(firebaseId, nextValue, personLabel) {
+        async function togglePriorityStrong(firebaseId, nextValue) {
             if (!isAdmin) return;
             try {
-                await window.updateDoc(window.doc(window.db, "leaves", firebaseId), {
-                    priorityStrong: nextValue
-                });
+                await window.updateDoc(window.doc(window.db, "leaves", firebaseId), { priorityStrong: nextValue });
                 const target = leaves.find(l => l.firebaseId === firebaseId);
                 if (target) target.priorityStrong = nextValue;
                 recalculateCapacities();
@@ -1248,24 +1266,12 @@
 
             try {
                 if (isBuddy) {
-                    const confirmBuddy = confirm(`[${personLabel}] 동행인원을 명단에서 삭제하시겠습니까?\n(확인을 누르면 해당 동행인원만 제외됩니다.)`);
-                    if (!confirmBuddy) return;
-
+                    if (!confirm(`[${personLabel}] 동행인원을 명단에서 삭제하시겠습니까?`)) return;
                     const updatedBuddies = targetLeave.buddies.filter((_, idx) => idx !== buddyIndex);
-                    await window.updateDoc(window.doc(window.db, "leaves", firebaseId), {
-                        buddies: updatedBuddies
-                    });
-                    alert(`${personLabel} 인원이 삭제되었습니다.`);
+                    await window.updateDoc(window.doc(window.db, "leaves", firebaseId), { buddies: updatedBuddies });
                 } else {
-                    const hasBuddies = Array.isArray(targetLeave.buddies) && targetLeave.buddies.length > 0;
-                    const msg = hasBuddies
-                        ? `[${personLabel}] 신청자의 출타 신청을 정말 삭제하시겠습니까?\n(주의: 함께 등록된 동행인원 ${targetLeave.buddies.length}명도 함께 삭제됩니다.)`
-                        : `[${personLabel}] 인원의 출타 신청을 정말 삭제하시겠습니까?`;
-
-                    if (!confirm(msg)) return;
-
+                    if (!confirm(`[${personLabel}] 인원의 출타 신청을 삭제하시겠습니까?`)) return;
                     await window.deleteDoc(window.doc(window.db, "leaves", firebaseId));
-                    alert(`${personLabel} 출타 신청이 삭제되었습니다.`);
                 }
             } catch (err) {
                 console.error("삭제 오류:", err);
@@ -1303,12 +1309,8 @@
 
             if (type === '외출' || type === '외박') {
                 subTypeContainer.classList.remove('hidden');
-                subSelect.innerHTML = SUB_TYPE_OPTIONS[type]
-                    .map(st => `<option value="${st}">${st}</option>`)
-                    .join('');
-                if (presetSubType && SUB_TYPE_OPTIONS[type].includes(presetSubType)) {
-                    subSelect.value = presetSubType;
-                }
+                subSelect.innerHTML = SUB_TYPE_OPTIONS[type].map(st => `<option value="${st}">${st}</option>`).join('');
+                if (presetSubType && SUB_TYPE_OPTIONS[type].includes(presetSubType)) subSelect.value = presetSubType;
             } else {
                 subTypeContainer.classList.add('hidden');
                 subSelect.innerHTML = '';
@@ -1425,13 +1427,9 @@
                 innerHtml += `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <input type="text" class="visitor-birth w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="생년월일 (예: 78.01.16)">
+                        ${isFirst ? '<input type="text" class="visitor-address w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="주소">' : '<div></div>'}
+                    </div>
                 `;
-                if (isFirst) {
-                    innerHtml += `<input type="text" class="visitor-address w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="주소">`;
-                } else {
-                    innerHtml += `<div></div>`;
-                }
-                innerHtml += `</div>`;
             }
 
             innerHtml += `
@@ -1447,7 +1445,6 @@
         async function handleFormSubmit(e) {
             e.preventDefault();
 
-            // 제출 직전 최신 서버 설정 동기화
             if (window.db && window.getDoc) {
                 try {
                     const snap = await window.getDoc(window.doc(window.db, "config", "settings"));
@@ -1460,9 +1457,7 @@
             const type = document.getElementById('leave-type').value;
             const subType = document.getElementById('sub-leave-type').value || '';
             const startDate = document.getElementById('start-date').value;
-            const endDate = (type === '외출' || type === '면회')
-                ? startDate
-                : document.getElementById('end-date').value;
+            const endDate = (type === '외출' || type === '면회') ? startDate : document.getElementById('end-date').value;
 
             const check = checkSubmissionAllowed(startDate);
             if (!check.allowed) {
@@ -1472,28 +1467,19 @@
 
             let sharedAddress = '';
             const firstAddressInput = document.querySelector('.visitor-address');
-            if (firstAddressInput) {
-                sharedAddress = firstAddressInput.value.trim();
-            }
+            if (firstAddressInput) sharedAddress = firstAddressInput.value.trim();
 
             const tmoUse = document.querySelector('input[name="tmo-use"]:checked')?.value || 'N';
-            const rawReason = subType === '신병위로외박'
-                ? ''
-                : (type === '면회' ? '면회' : document.getElementById('leave-reason').value.trim());
+            const rawReason = subType === '신병위로외박' ? '' : (type === '면회' ? '면회' : document.getElementById('leave-reason').value.trim());
 
-            const newLeave = {
-                id: Date.now(),
-                name: document.getElementById('soldier-name').value.trim(),
-                serial: document.getElementById('soldier-serial').value.trim(),
-                rank: document.getElementById('soldier-rank').value,
-                phone: document.getElementById('soldier-phone').value.trim(),
-                type: type,
-                subType: subType,
+            const basePayload = {
+                type,
+                subType,
                 destination: type === '면회' ? '' : document.getElementById('destination').value.trim(),
                 accommodation: document.getElementById('accommodation').value.trim(),
-                startDate: startDate,
-                endDate: endDate,
-                tmoUse: tmoUse,
+                startDate,
+                endDate,
+                tmoUse,
                 tmoStartFrom: document.getElementById('tmo-start-from').value.trim(),
                 tmoStartTo: document.getElementById('tmo-start-to').value.trim(),
                 tmoEndFrom: document.getElementById('tmo-end-from').value.trim(),
@@ -1508,39 +1494,69 @@
             const usesBuddies = (type === '외출' || type === '외박') && subType.includes('전우조');
             const usesVisitors = type === '면회' || ((type === '외출' || type === '외박') && !subType.includes('전우조') && subType !== '신병위로외박');
 
-            if (usesBuddies) {
-                document.querySelectorAll('#buddy-list > div').forEach(el => {
-                    const bName = el.querySelector('.buddy-name').value.trim();
-                    if (bName) {
-                        newLeave.buddies.push({
-                            rank: el.querySelector('.buddy-rank').value,
-                            name: bName,
-                            serial: el.querySelector('.buddy-serial').value.trim(),
-                            phone: el.querySelector('.buddy-phone').value.trim()
-                        });
-                    }
-                });
-            } else if (usesVisitors) {
-                document.querySelectorAll('#visitor-list > div').forEach(el => {
-                    const vName = el.querySelector('.visitor-name').value.trim();
-                    if (vName) {
-                        const addrEl = el.querySelector('.visitor-address');
-                        let vAddress = addrEl ? addrEl.value.trim() : sharedAddress;
-                        if (!vAddress) vAddress = sharedAddress;
-
-                        newLeave.visitors.push({
-                            name: vName,
-                            relation: el.querySelector('.visitor-relation').value.trim(),
-                            phone: el.querySelector('.visitor-phone').value.trim(),
-                            birth: el.querySelector('.visitor-birth') ? el.querySelector('.visitor-birth').value.trim() : '',
-                            address: vAddress
-                        });
-                    }
-                });
-            }
-
             try {
-                await window.addDoc(window.collection(window.db, "leaves"), newLeave);
+                if (usesBuddies) {
+                    const groupId = 'bg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                    const docsToCreate = [{
+                        ...basePayload,
+                        id: Date.now(),
+                        buddyGroupId: groupId,
+                        isBuddyLeader: true,
+                        name: document.getElementById('soldier-name').value.trim(),
+                        serial: document.getElementById('soldier-serial').value.trim(),
+                        rank: document.getElementById('soldier-rank').value,
+                        phone: document.getElementById('soldier-phone').value.trim()
+                    }];
+
+                    let offset = 1;
+                    document.querySelectorAll('#buddy-list > div').forEach(el => {
+                        const bName = el.querySelector('.buddy-name').value.trim();
+                        if (bName) {
+                            docsToCreate.push({
+                                ...basePayload,
+                                id: Date.now() + offset++,
+                                buddyGroupId: groupId,
+                                isBuddyLeader: false,
+                                rank: el.querySelector('.buddy-rank').value,
+                                name: bName,
+                                serial: el.querySelector('.buddy-serial').value.trim(),
+                                phone: el.querySelector('.buddy-phone').value.trim()
+                            });
+                        }
+                    });
+
+                    await Promise.all(docsToCreate.map(d => window.addDoc(window.collection(window.db, "leaves"), d)));
+                } else {
+                    const visitors = [];
+                    if (usesVisitors) {
+                        document.querySelectorAll('#visitor-list > div').forEach(el => {
+                            const vName = el.querySelector('.visitor-name').value.trim();
+                            if (vName) {
+                                const addrEl = el.querySelector('.visitor-address');
+                                let vAddress = addrEl ? addrEl.value.trim() : sharedAddress;
+                                if (!vAddress) vAddress = sharedAddress;
+                                visitors.push({
+                                    name: vName,
+                                    relation: el.querySelector('.visitor-relation').value.trim(),
+                                    phone: el.querySelector('.visitor-phone').value.trim(),
+                                    birth: el.querySelector('.visitor-birth') ? el.querySelector('.visitor-birth').value.trim() : '',
+                                    address: vAddress
+                                });
+                            }
+                        });
+                    }
+
+                    await window.addDoc(window.collection(window.db, "leaves"), {
+                        ...basePayload,
+                        id: Date.now(),
+                        name: document.getElementById('soldier-name').value.trim(),
+                        serial: document.getElementById('soldier-serial').value.trim(),
+                        rank: document.getElementById('soldier-rank').value,
+                        phone: document.getElementById('soldier-phone').value.trim(),
+                        visitors
+                    });
+                }
+
                 alert("출타 신청서가 정상적으로 제출 및 반영되었습니다.");
                 localStorage.removeItem('chulta_form_draft');
                 document.getElementById('leave-form').reset();
@@ -1552,7 +1568,10 @@
             }
         }
 
-        // 출타율 정원 초과 계산 (priorityStrong: true 인원은 최우선 순위로 가장 마지막에 대기 전환)
+        // 출타율 정원 초과 계산
+        // - 신병위로외박: 대기 전환 후보에서 제외(항상 승인 유지)
+        // - 최강(priorityStrong): 특별외박/특별외출이어도 최우선 보호
+        // - 특별외박/특별외출(최강 미지정): 일반 외출/외박보다 먼저 대기 전환
         function recalculateCapacities() {
             leaves.forEach(l => l.status = '승인');
 
@@ -1602,16 +1621,23 @@
                 if (isVacationOverflow) {
                     candidates = candidates.filter(l => l.type === '휴가');
                 } else {
-                    candidates = candidates.filter(l => l.type === '외출' || l.type === '외박');
+                    candidates = candidates.filter(l => (l.type === '외출' || l.type === '외박') && l.subType !== '신병위로외박');
                 }
 
                 if (candidates.length === 0) break;
 
-                // candidates[0]이 먼저 대기(초과)로 밀리므로, priorityStrong(최강) 인원은 항상 뒤로 정렬하여 끝까지 보호
+                // 정렬 결과 candidates[0]이 먼저 대기(초과)로 전환됨
+                // 점수 낮을수록 먼저 탈락: 0 = 특별외박/특별외출(최강 아님), 1 = 일반, 2 = 최강
+                const getTierScore = (item) => {
+                    if (item.priorityStrong) return 2;
+                    if (item.subType === '특별외박' || item.subType === '특별외출') return 0;
+                    return 1;
+                };
+
                 candidates.sort((a, b) => {
-                    const aStrong = a.priorityStrong ? 1 : 0;
-                    const bStrong = b.priorityStrong ? 1 : 0;
-                    if (aStrong !== bStrong) return aStrong - bStrong;
+                    const aTier = getTierScore(a);
+                    const bTier = getTierScore(b);
+                    if (aTier !== bTier) return aTier - bTier;
 
                     let aPrevEnd = getLatestPreviousEndDate(a);
                     let bPrevEnd = getLatestPreviousEndDate(b);
@@ -1623,11 +1649,8 @@
 
                 let targetToQueue = candidates[0];
                 let found = leaves.find(l => l.id === targetToQueue.id && l.firebaseId === targetToQueue.firebaseId);
-                if (found) {
-                    found.status = '대기(초과)';
-                } else {
-                    break;
-                }
+                if (found) found.status = '대기(초과)';
+                else break;
             }
         }
 
@@ -1639,9 +1662,7 @@
                 if (l.serial && targetLeave.serial && l.serial === targetLeave.serial) {
                     if (l.endDate < targetLeave.startDate) {
                         let eDate = new Date(l.endDate);
-                        if (!latest || eDate > latest) {
-                            latest = eDate;
-                        }
+                        if (!latest || eDate > latest) latest = eDate;
                     }
                 }
             });
