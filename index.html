@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+    <script>
+    (function() {
+        const userAgent = navigator.userAgent.toLowerCase();
+        if (userAgent.includes('kakaotalk')) {
+            const targetUrl = window.location.href;
+            // 카카오톡 전용 외부 브라우저 강제 호출 스킴
+            window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(targetUrl);
+        }
+    })();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
