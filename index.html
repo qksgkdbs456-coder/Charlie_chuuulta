@@ -108,13 +108,13 @@
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 min-w-0">
                 <div class="border-b border-slate-100 pb-3 mb-5">
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900">출타 신청서 작성</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">휴가와 외출·외박의 신청 기간 및 마감일시가 각각 적용됩니다.</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">휴가와 외출·외박의 신청 기간 및 마감일시가 각각 적용됩니다. 이름을 입력하면 최근 정보가 자동 입력됩니다.</p>
                 </div>
                 
                 <form id="leave-form" onsubmit="handleFormSubmit(event)" class="space-y-4 min-w-0">
                     <div class="space-y-1">
                         <label class="block text-xs font-bold text-slate-700">성명</label>
-                        <input type="text" id="soldier-name" oninput="saveDraftForm()" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <input type="text" id="soldier-name" oninput="onSoldierNameInput()" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                     </div>
                     <div class="space-y-1">
                         <label class="block text-xs font-bold text-slate-700">군번</label>
@@ -217,7 +217,7 @@
                     <!-- 전우조 동행 섹션 (제출 시 개별로 분리 저장, 복사 탭에서만 묶음) -->
                     <div id="buddy-section" class="hidden p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 min-w-0">
                         <div class="flex justify-between items-center">
-                            <h3 class="text-xs font-bold text-slate-700"><i class="fa-solid fa-users text-emerald-600"></i> 전우조 동행인원 입력 <span class="text-[10px] font-normal text-slate-500">(제출 후 개별 관리)</span></h3>
+                            <h3 class="text-xs font-bold text-slate-700"><i class="fa-solid fa-users text-emerald-600"></i> 전우조 동행인원 입력 <span class="text-[10px] font-normal text-slate-500">(이름 입력 시 자동 채움)</span></h3>
                             <button type="button" onclick="addBuddyField()" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">+ 추가</button>
                         </div>
                         <div id="buddy-list" class="space-y-2"></div>
@@ -226,7 +226,7 @@
                     <!-- 면회객 정보 섹션 -->
                     <div id="visitor-section" class="hidden p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 min-w-0">
                         <div class="flex justify-between items-center">
-                            <h3 class="text-xs font-bold text-slate-700"><i class="fa-solid fa-user-group text-emerald-600"></i> 면회객 정보 입력</h3>
+                            <h3 class="text-xs font-bold text-slate-700"><i class="fa-solid fa-user-group text-emerald-600"></i> 면회객 정보 입력 <span class="text-[10px] font-normal text-slate-500">(이름 입력 시 자동 채움)</span></h3>
                             <button type="button" id="add-visitor-btn" onclick="addVisitorField()" class="bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">+ 추가</button>
                         </div>
                         <div id="visitor-list" class="space-y-2"></div>
@@ -443,6 +443,108 @@
             loadDraftForm();
             refreshLatestServerData();
         };
+
+        // 가장 최근(id 기준) 장병 정보(군번/계급/연락처) 조회
+        function findLatestSoldierProfile(nameInput) {
+            const target = (nameInput || '').trim();
+            if (!target) return null;
+
+            let latest = null;
+            let latestTime = -1;
+
+            leaves.forEach(l => {
+                const docTime = Number(l.id) || 0;
+                if ((l.name || '').trim() === target && docTime > latestTime) {
+                    latestTime = docTime;
+                    latest = {
+                        serial: l.serial || '',
+                        rank: l.rank || '',
+                        phone: l.phone || ''
+                    };
+                }
+                if (Array.isArray(l.buddies)) {
+                    l.buddies.forEach(b => {
+                        if ((b.name || '').trim() === target && docTime > latestTime) {
+                            latestTime = docTime;
+                            latest = {
+                                serial: b.serial || '',
+                                rank: b.rank || '',
+                                phone: b.phone || ''
+                            };
+                        }
+                    });
+                }
+            });
+            return latest;
+        }
+
+        // 가장 최근(id 기준) 면회객 정보(관계/연락처/생년월일/주소) 조회
+        function findLatestVisitorProfile(nameInput) {
+            const target = (nameInput || '').trim();
+            if (!target) return null;
+
+            let latest = null;
+            let latestTime = -1;
+
+            leaves.forEach(l => {
+                const docTime = Number(l.id) || 0;
+                if (Array.isArray(l.visitors)) {
+                    l.visitors.forEach(v => {
+                        if ((v.name || '').trim() === target && docTime > latestTime) {
+                            latestTime = docTime;
+                            latest = {
+                                relation: v.relation || '',
+                                phone: v.phone || '',
+                                birth: v.birth || '',
+                                address: v.address || ''
+                            };
+                        }
+                    });
+                }
+            });
+            return latest;
+        }
+
+        function onSoldierNameInput() {
+            const nameVal = document.getElementById('soldier-name').value.trim();
+            const profile = findLatestSoldierProfile(nameVal);
+            if (profile) {
+                if (profile.serial) document.getElementById('soldier-serial').value = profile.serial;
+                if (profile.rank) document.getElementById('soldier-rank').value = profile.rank;
+                if (profile.phone) document.getElementById('soldier-phone').value = profile.phone;
+            }
+            saveDraftForm();
+        }
+
+        function onBuddyNameInput(inputEl) {
+            const row = inputEl.closest('.space-y-2');
+            if (!row) return;
+            const profile = findLatestSoldierProfile(inputEl.value.trim());
+            if (profile) {
+                const rankEl = row.querySelector('.buddy-rank');
+                const serialEl = row.querySelector('.buddy-serial');
+                const phoneEl = row.querySelector('.buddy-phone');
+                if (rankEl && profile.rank) rankEl.value = profile.rank;
+                if (serialEl && profile.serial) serialEl.value = profile.serial;
+                if (phoneEl && profile.phone) phoneEl.value = profile.phone;
+            }
+        }
+
+        function onVisitorNameInput(inputEl) {
+            const row = inputEl.closest('.space-y-2');
+            if (!row) return;
+            const profile = findLatestVisitorProfile(inputEl.value.trim());
+            if (profile) {
+                const relEl = row.querySelector('.visitor-relation');
+                const phoneEl = row.querySelector('.visitor-phone');
+                const birthEl = row.querySelector('.visitor-birth');
+                const addrEl = row.querySelector('.visitor-address');
+                if (relEl && profile.relation) relEl.value = profile.relation;
+                if (phoneEl && profile.phone) phoneEl.value = profile.phone;
+                if (birthEl && profile.birth) birthEl.value = profile.birth;
+                if (addrEl && profile.address) addrEl.value = profile.address;
+            }
+        }
 
         async function refreshLatestServerData() {
             if (!window.db || !window.getDoc || !window.getDocs) return;
@@ -1481,7 +1583,7 @@
                         <option value="상병">상병</option>
                         <option value="병장" selected>병장</option>
                     </select>
-                    <input type="text" class="buddy-name w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="성명">
+                    <input type="text" class="buddy-name w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="성명" oninput="onBuddyNameInput(this)">
                 </div>
                 <input type="text" class="buddy-serial w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="군번">
                 <input type="tel" class="buddy-phone w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="연락처">
@@ -1501,7 +1603,7 @@
 
             let innerHtml = `
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="text" class="visitor-name w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="면회객 성명">
+                    <input type="text" class="visitor-name w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="면회객 성명" oninput="onVisitorNameInput(this)">
                     <input type="text" class="visitor-relation w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="관계 (예: 어머니, 아버지)">
                 </div>
                 <input type="tel" class="visitor-phone w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" placeholder="면회객 연락처">
