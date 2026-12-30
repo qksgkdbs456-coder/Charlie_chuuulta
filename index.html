@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>3포대 출타관리</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -82,22 +85,21 @@
         
         <!-- [1] 사용자 페이지 (신청서 작성) -->
         <div id="user-page" class="space-y-6 min-w-0">
-            <!-- 신청 오픈 / 허용 기간 / 마감일시 안내 배너 -->
-            <div id="period-status-banner" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 space-y-1.5 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 min-w-0">
-                        <span id="period-status-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
-                        <span id="period-status-text" class="truncate">출타 신청 접수 상태 확인 중...</span>
-                    </div>
+            <!-- 휴가 / 외출·외박 접수 상태 배너 -->
+            <div id="period-status-banner" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 space-y-2 min-w-0">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+                    <span class="text-xs sm:text-sm font-bold text-slate-800">출타 신청 접수 현황</span>
                     <span id="period-badge-text" class="text-[11px] font-bold text-slate-500 shrink-0"></span>
                 </div>
-                <div id="period-detail-lines" class="text-[11px] text-slate-500 pl-4 space-y-0.5 break-all"></div>
+                <div id="period-detail-lines" class="space-y-1.5 text-[11px] text-slate-600 break-all">
+                    <div>서버에서 접수 상태를 불러오는 중...</div>
+                </div>
             </div>
 
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 min-w-0">
                 <div class="border-b border-slate-100 pb-3 mb-5">
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900">출타 신청서 작성</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">휴가, 외출, 외박, 면회 신청을 위한 양식입니다. 관리자가 열어둔 기간에만 신청할 수 있습니다.</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">휴가와 외출·외박의 신청 기간 및 마감일시가 각각 적용됩니다.</p>
                 </div>
                 
                 <form id="leave-form" onsubmit="handleFormSubmit(event)" class="space-y-4 min-w-0">
@@ -197,7 +199,7 @@
                         </div>
                     </div>
 
-                    <!-- 사유 입력 (휴가 포함 외출/외박 표시; 신병위로외박·면회 숨김) -->
+                    <!-- 사유 입력 -->
                     <div id="reason-container" class="hidden space-y-1">
                         <label id="reason-label" class="block text-xs font-bold text-slate-700">사유</label>
                         <textarea id="leave-reason" rows="2" oninput="saveDraftForm()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="사유 또는 휴가 종류 입력"></textarea>
@@ -234,7 +236,7 @@
                 <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-emerald-600"></i> 관리자 페이지
                 </h2>
-                <p class="text-xs text-slate-500 mt-1">신청 오픈/마감 및 허용 출발일 기간 설정, 부대 정원, 비밀번호 변경, 카테고리별 복사 양식을 관리합니다.</p>
+                <p class="text-xs text-slate-500 mt-1">휴가와 외출·외박의 신청 오픈·기간·마감일시를 각각 따로 설정하고, 부대 정원 및 복사 양식을 관리합니다.</p>
             </div>
 
             <!-- 관리자 기능 전환 탭 버튼 -->
@@ -249,29 +251,55 @@
 
             <!-- TAB A: 부대 정원 및 설정 -->
             <div id="admin-subtab-settings" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6 space-y-5 min-w-0">
-                <!-- 관리자 직접 오픈 + 지정 날짜 기간 + 마감일시 설정 -->
-                <div class="p-3 sm:p-4 bg-amber-50/70 rounded-xl border border-amber-200 space-y-3 min-w-0 overflow-hidden">
+                
+                <!-- [휴가] 오픈 및 허용 기간 / 마감일시 -->
+                <div class="p-3 sm:p-4 bg-blue-50/70 rounded-xl border border-blue-200 space-y-3 min-w-0 overflow-hidden">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-xs sm:text-sm font-bold text-amber-950 leading-snug">출타 신청 오픈 및 허용 기간 설정</h3>
-                        <label class="flex items-center gap-1.5 text-xs font-bold text-emerald-800 cursor-pointer shrink-0">
-                            <input type="checkbox" id="set-application-open" onchange="toggleOpenInputs()"> 출타 신청 오픈
+                        <h3 class="text-xs sm:text-sm font-bold text-blue-950 leading-snug"><i class="fa-solid fa-plane-departure text-blue-600 mr-1"></i> 휴가 신청 설정</h3>
+                        <label class="flex items-center gap-1.5 text-xs font-bold text-blue-900 cursor-pointer shrink-0">
+                            <input type="checkbox" id="set-vac-open" onchange="toggleGroupInputs('vac')"> 휴가 오픈
                         </label>
                     </div>
-                    <p class="text-[11px] text-slate-600"><strong>출타 신청 오픈</strong>을 체크해 저장하지 않으면 일반 사용자는 신청할 수 없습니다. 아래에 지정한 <strong>출발일 범위</strong>와 <strong>마감일시</strong> 이내의 신청만 허용됩니다.</p>
-                    <div id="open-inputs-box" class="space-y-2.5 pt-1 min-w-0">
+                    <div id="vac-inputs-box" class="space-y-2.5 pt-1 min-w-0">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
+                            <div class="bg-white p-2.5 rounded-xl border border-blue-200/80 space-y-1 min-w-0 overflow-hidden">
+                                <label class="block text-xs font-bold text-slate-700">휴가 허용 출발일 시작</label>
+                                <input type="date" id="set-vac-start-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-blue-200/80 space-y-1 min-w-0 overflow-hidden">
+                                <label class="block text-xs font-bold text-slate-700">휴가 허용 출발일 종료</label>
+                                <input type="date" id="set-vac-end-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                            </div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-blue-200/80 space-y-1 min-w-0 overflow-hidden">
+                            <label class="block text-xs font-bold text-rose-700">휴가 신청 마감일시</label>
+                            <input type="datetime-local" id="set-vac-deadline-at" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- [외출·외박·면회] 오픈 및 허용 기간 / 마감일시 -->
+                <div class="p-3 sm:p-4 bg-amber-50/70 rounded-xl border border-amber-200 space-y-3 min-w-0 overflow-hidden">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-bold text-amber-950 leading-snug"><i class="fa-solid fa-door-open text-amber-600 mr-1"></i> 외출·외박·면회 신청 설정</h3>
+                        <label class="flex items-center gap-1.5 text-xs font-bold text-amber-900 cursor-pointer shrink-0">
+                            <input type="checkbox" id="set-out-open" onchange="toggleGroupInputs('out')"> 외출·외박 오픈
+                        </label>
+                    </div>
+                    <div id="out-inputs-box" class="space-y-2.5 pt-1 min-w-0">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
                             <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
-                                <label class="block text-xs font-bold text-emerald-800">허용 출발일 시작</label>
-                                <input type="date" id="set-open-start-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                                <label class="block text-xs font-bold text-slate-700">허용 출발일 시작</label>
+                                <input type="date" id="set-out-start-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
                             </div>
                             <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
-                                <label class="block text-xs font-bold text-blue-800">허용 출발일 종료</label>
-                                <input type="date" id="set-open-end-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                                <label class="block text-xs font-bold text-slate-700">허용 출발일 종료</label>
+                                <input type="date" id="set-out-end-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
                             </div>
                         </div>
                         <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
-                            <label class="block text-xs font-bold text-rose-700">신청 마감일시</label>
-                            <input type="datetime-local" id="set-deadline-at" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
+                            <label class="block text-xs font-bold text-rose-700">외출·외박 신청 마감일시</label>
+                            <input type="datetime-local" id="set-out-deadline-at" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
                         </div>
                     </div>
                 </div>
@@ -361,10 +389,16 @@
             totalTroops: 100,
             totalRate: 20,
             vacationRate: 15,
-            applicationOpen: false, // 기본값 잠금: 관리자가 직접 열어줘야 신청 가능
-            openStartDate: '',      // 허용 출발일 시작 (YYYY-MM-DD)
-            openEndDate: '',        // 허용 출발일 종료 (YYYY-MM-DD)
-            deadlineAt: ''          // 신청 마감일시 (YYYY-MM-DDTHH:mm)
+            // 휴가 전용 오픈/기간/마감
+            vacOpen: false,
+            vacStartDate: '',
+            vacEndDate: '',
+            vacDeadlineAt: '',
+            // 외출·외박·면회 전용 오픈/기간/마감
+            outOpen: false,
+            outStartDate: '',
+            outEndDate: '',
+            outDeadlineAt: ''
         };
         let adminPassword = localStorage.getItem('chulta_admin_pw') || '1234';
         let leaves = [];
@@ -403,7 +437,6 @@
             refreshLatestServerData();
         };
 
-        // 카톡 인앱 브라우저 등에서 화면 재진입 시 최신 서버 데이터 즉시 동기화
         async function refreshLatestServerData() {
             if (!window.db || !window.getDoc || !window.getDocs) return;
             try {
@@ -444,10 +477,17 @@
             if (data.totalTroops !== undefined) settings.totalTroops = data.totalTroops;
             if (data.totalRate !== undefined) settings.totalRate = data.totalRate;
             if (data.vacationRate !== undefined) settings.vacationRate = data.vacationRate;
-            if (data.applicationOpen !== undefined) settings.applicationOpen = !!data.applicationOpen;
-            if (data.openStartDate !== undefined) settings.openStartDate = data.openStartDate || '';
-            if (data.openEndDate !== undefined) settings.openEndDate = data.openEndDate || '';
-            if (data.deadlineAt !== undefined) settings.deadlineAt = data.deadlineAt || '';
+
+            if (data.vacOpen !== undefined) settings.vacOpen = !!data.vacOpen;
+            if (data.vacStartDate !== undefined) settings.vacStartDate = data.vacStartDate || '';
+            if (data.vacEndDate !== undefined) settings.vacEndDate = data.vacEndDate || '';
+            if (data.vacDeadlineAt !== undefined) settings.vacDeadlineAt = data.vacDeadlineAt || '';
+
+            if (data.outOpen !== undefined) settings.outOpen = !!data.outOpen;
+            if (data.outStartDate !== undefined) settings.outStartDate = data.outStartDate || '';
+            if (data.outEndDate !== undefined) settings.outEndDate = data.outEndDate || '';
+            if (data.outDeadlineAt !== undefined) settings.outDeadlineAt = data.outDeadlineAt || '';
+
             if (data.adminPassword !== undefined) {
                 adminPassword = data.adminPassword;
                 localStorage.setItem('chulta_admin_pw', adminPassword);
@@ -462,9 +502,9 @@
             if (!document.getElementById('end-date').value) document.getElementById('end-date').value = today;
         }
 
-        function toggleOpenInputs() {
-            const enabled = !!document.getElementById('set-application-open')?.checked;
-            const box = document.getElementById('open-inputs-box');
+        function toggleGroupInputs(prefix) {
+            const enabled = !!document.getElementById(`set-${prefix}-open`)?.checked;
+            const box = document.getElementById(`${prefix}-inputs-box`);
             if (!box) return;
             if (enabled) box.classList.remove('opacity-50', 'pointer-events-none');
             else box.classList.add('opacity-50', 'pointer-events-none');
@@ -474,52 +514,73 @@
             const troopsInput = document.getElementById('set-troops');
             const totalRateInput = document.getElementById('set-total-rate');
             const vacRateInput = document.getElementById('set-vacation-rate');
-            const openInput = document.getElementById('set-application-open');
-            const openStartInput = document.getElementById('set-open-start-date');
-            const openEndInput = document.getElementById('set-open-end-date');
-            const deadlineInput = document.getElementById('set-deadline-at');
 
             if (troopsInput) troopsInput.value = settings.totalTroops;
             if (totalRateInput) totalRateInput.value = settings.totalRate;
             if (vacRateInput) vacRateInput.value = settings.vacationRate;
-            if (openInput) openInput.checked = !!settings.applicationOpen;
-            if (openStartInput) openStartInput.value = settings.openStartDate || '';
-            if (openEndInput) openEndInput.value = settings.openEndDate || '';
-            if (deadlineInput) deadlineInput.value = settings.deadlineAt || '';
-            toggleOpenInputs();
+
+            const vacOpenEl = document.getElementById('set-vac-open');
+            const vacStartEl = document.getElementById('set-vac-start-date');
+            const vacEndEl = document.getElementById('set-vac-end-date');
+            const vacDeadlineEl = document.getElementById('set-vac-deadline-at');
+
+            if (vacOpenEl) vacOpenEl.checked = !!settings.vacOpen;
+            if (vacStartEl) vacStartEl.value = settings.vacStartDate || '';
+            if (vacEndEl) vacEndEl.value = settings.vacEndDate || '';
+            if (vacDeadlineEl) vacDeadlineEl.value = settings.vacDeadlineAt || '';
+
+            const outOpenEl = document.getElementById('set-out-open');
+            const outStartEl = document.getElementById('set-out-start-date');
+            const outEndEl = document.getElementById('set-out-end-date');
+            const outDeadlineEl = document.getElementById('set-out-deadline-at');
+
+            if (outOpenEl) outOpenEl.checked = !!settings.outOpen;
+            if (outStartEl) outStartEl.value = settings.outStartDate || '';
+            if (outEndEl) outEndEl.value = settings.outEndDate || '';
+            if (outDeadlineEl) outDeadlineEl.value = settings.outDeadlineAt || '';
+
+            toggleGroupInputs('vac');
+            toggleGroupInputs('out');
         }
 
-        // 관리자가 직접 열어준 상태 + 허용 출발일 기간 + 마감일시 기준으로 제출 가능 여부 판별
-        function checkSubmissionAllowed(startDateStr) {
+        // 휴가 vs 외출·외박·면회 개별 검증
+        function checkSubmissionAllowed(leaveType, startDateStr) {
             if (isAdmin) return { allowed: true, reason: '' };
 
-            if (!settings.applicationOpen) {
+            const isVac = (leaveType === '휴가');
+            const label = isVac ? '휴가' : '외출·외박·면회';
+            const isOpen = isVac ? settings.vacOpen : settings.outOpen;
+            const sDate = isVac ? settings.vacStartDate : settings.outStartDate;
+            const eDate = isVac ? settings.vacEndDate : settings.outEndDate;
+            const dlAt = isVac ? settings.vacDeadlineAt : settings.outDeadlineAt;
+
+            if (!isOpen) {
                 return {
                     allowed: false,
-                    reason: '현재 관리자가 출타 신청을 열어두지 않았습니다. 오픈 후 신청해 주세요.'
+                    reason: `현재 관리자가 [${label}] 신청을 열어두지 않았습니다. 오픈 후 신청해 주세요.`
                 };
             }
 
-            if (settings.openStartDate && startDateStr < settings.openStartDate) {
+            if (sDate && startDateStr < sDate) {
                 return {
                     allowed: false,
-                    reason: `출발일은 ${settings.openStartDate} 이후여야 신청할 수 있습니다.`
+                    reason: `[${label}] 출발일은 ${sDate} 이후여야 신청할 수 있습니다.`
                 };
             }
 
-            if (settings.openEndDate && startDateStr > settings.openEndDate) {
+            if (eDate && startDateStr > eDate) {
                 return {
                     allowed: false,
-                    reason: `출발일은 ${settings.openEndDate} 이전이어야 신청할 수 있습니다.`
+                    reason: `[${label}] 출발일은 ${eDate} 이전이어야 신청할 수 있습니다.`
                 };
             }
 
-            if (settings.deadlineAt) {
+            if (dlAt) {
                 const now = new Date();
-                if (now > new Date(settings.deadlineAt)) {
+                if (now > new Date(dlAt)) {
                     return {
                         allowed: false,
-                        reason: `출타 신청 마감일시(${settings.deadlineAt.replace('T', ' ')})가 지났습니다.`
+                        reason: `[${label}] 신청 마감일시(${dlAt.replace('T', ' ')})가 지났습니다.`
                     };
                 }
             }
@@ -527,35 +588,39 @@
             return { allowed: true, reason: '' };
         }
 
+        function buildStatusRowHtml(title, isOpen, sDate, eDate, dlAt) {
+            const now = new Date();
+            const isExpired = dlAt && now > new Date(dlAt);
+            const isAvailable = isOpen && !isExpired;
+            const dotClass = isAvailable ? 'bg-emerald-500' : 'bg-rose-500';
+            const statusText = !isOpen ? '닫힘' : (isExpired ? '마감됨' : '접수중');
+            const statusColor = isAvailable ? 'text-emerald-700 bg-emerald-50' : 'text-rose-700 bg-rose-50';
+            const rangeText = (sDate || eDate) ? `${sDate || '제한없음'} ~ ${eDate || '제한없음'}` : '전체 날짜';
+            const dlText = dlAt ? dlAt.replace('T', ' ') : '미지정';
+
+            return `
+                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80 space-y-0.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 font-bold text-slate-800">
+                            <span class="w-2 h-2 rounded-full ${dotClass}"></span>
+                            <span>${title}</span>
+                        </div>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${statusColor}">${statusText}</span>
+                    </div>
+                    <div class="pl-3.5 text-[10px] text-slate-500">출발일: ${rangeText} / 마감: ${dlText}</div>
+                </div>
+            `;
+        }
+
         function updatePeriodBannerUI() {
-            const dot = document.getElementById('period-status-dot');
-            const text = document.getElementById('period-status-text');
             const badge = document.getElementById('period-badge-text');
             const details = document.getElementById('period-detail-lines');
-            if (!dot || !text || !badge || !details) return;
+            if (!badge || !details) return;
 
-            if (!settings.applicationOpen) {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
-                text.textContent = '출타 신청이 닫혀 있습니다';
-                badge.textContent = isAdmin ? '관리자 권한' : '신청 불가';
-                details.innerHTML = '<div>• 관리자가 신청 기간을 열어줘야 신청서를 제출할 수 있습니다.</div>';
-                return;
-            }
-
-            const now = new Date();
-            const rangeText = (settings.openStartDate || settings.openEndDate)
-                ? `${settings.openStartDate || '제한없음'} ~ ${settings.openEndDate || '제한없음'}`
-                : '전체 날짜';
-            const dlStr = settings.deadlineAt ? settings.deadlineAt.replace('T', ' ') : '미지정';
-            const isClosed = settings.deadlineAt && now > new Date(settings.deadlineAt);
-
-            dot.className = `w-2.5 h-2.5 rounded-full ${isClosed ? 'bg-rose-500' : 'bg-emerald-500'} shrink-0`;
-            text.textContent = isClosed ? '출타 신청이 마감되었습니다' : '출타 신청 접수 중';
-            badge.textContent = isAdmin ? '관리자 권한' : (isClosed ? '접수 마감' : '접수 가능');
-            details.innerHTML = `
-                <div>• 허용 출발일: <strong class="text-slate-700">${rangeText}</strong></div>
-                <div>• 신청 마감일시: <strong class="${isClosed ? 'text-rose-600' : 'text-slate-700'}">${dlStr}</strong></div>
-            `;
+            badge.textContent = isAdmin ? '관리자 권한' : '';
+            details.innerHTML =
+                buildStatusRowHtml('휴가', settings.vacOpen, settings.vacStartDate, settings.vacEndDate, settings.vacDeadlineAt) +
+                buildStatusRowHtml('외출·외박·면회', settings.outOpen, settings.outStartDate, settings.outEndDate, settings.outDeadlineAt);
         }
 
         function saveDraftForm() {
@@ -621,7 +686,6 @@
             return count;
         }
 
-        // Firebase 실시간 동기화
         window.initFirebaseRealtimeSync = function() {
             const settingsDocRef = window.doc(window.db, "config", "settings");
             window.onSnapshot(settingsDocRef, (docSnap) => {
@@ -733,20 +797,30 @@
             settings.totalTroops = parseInt(document.getElementById('set-troops').value) || 100;
             settings.totalRate = parseFloat(document.getElementById('set-total-rate').value) || 20;
             settings.vacationRate = parseFloat(document.getElementById('set-vacation-rate').value) || 15;
-            settings.applicationOpen = !!document.getElementById('set-application-open').checked;
-            settings.openStartDate = document.getElementById('set-open-start-date').value || '';
-            settings.openEndDate = document.getElementById('set-open-end-date').value || '';
-            settings.deadlineAt = document.getElementById('set-deadline-at').value || '';
+
+            settings.vacOpen = !!document.getElementById('set-vac-open').checked;
+            settings.vacStartDate = document.getElementById('set-vac-start-date').value || '';
+            settings.vacEndDate = document.getElementById('set-vac-end-date').value || '';
+            settings.vacDeadlineAt = document.getElementById('set-vac-deadline-at').value || '';
+
+            settings.outOpen = !!document.getElementById('set-out-open').checked;
+            settings.outStartDate = document.getElementById('set-out-start-date').value || '';
+            settings.outEndDate = document.getElementById('set-out-end-date').value || '';
+            settings.outDeadlineAt = document.getElementById('set-out-deadline-at').value || '';
 
             try {
                 await window.setDoc(window.doc(window.db, "config", "settings"), {
                     totalTroops: settings.totalTroops,
                     totalRate: settings.totalRate,
                     vacationRate: settings.vacationRate,
-                    applicationOpen: settings.applicationOpen,
-                    openStartDate: settings.openStartDate,
-                    openEndDate: settings.openEndDate,
-                    deadlineAt: settings.deadlineAt,
+                    vacOpen: settings.vacOpen,
+                    vacStartDate: settings.vacStartDate,
+                    vacEndDate: settings.vacEndDate,
+                    vacDeadlineAt: settings.vacDeadlineAt,
+                    outOpen: settings.outOpen,
+                    outStartDate: settings.outStartDate,
+                    outEndDate: settings.outEndDate,
+                    outDeadlineAt: settings.outDeadlineAt,
                     adminPassword: adminPassword
                 }, { merge: true });
 
@@ -907,7 +981,6 @@
             }
         }
 
-        // 전우조 카테고리에서는 buddyGroupId 기준으로 다시 묶어서 한 블록으로 출력
         function buildCopyGroups(catList, cat, sortMode) {
             if (cat.includes('전우조')) {
                 const map = new Map();
@@ -1459,7 +1532,7 @@
             const startDate = document.getElementById('start-date').value;
             const endDate = (type === '외출' || type === '면회') ? startDate : document.getElementById('end-date').value;
 
-            const check = checkSubmissionAllowed(startDate);
+            const check = checkSubmissionAllowed(type, startDate);
             if (!check.allowed) {
                 alert(check.reason);
                 return;
@@ -1568,10 +1641,6 @@
             }
         }
 
-        // 출타율 정원 초과 계산
-        // - 신병위로외박: 대기 전환 후보에서 제외(항상 승인 유지)
-        // - 최강(priorityStrong): 특별외박/특별외출이어도 최우선 보호
-        // - 특별외박/특별외출(최강 미지정): 일반 외출/외박보다 먼저 대기 전환
         function recalculateCapacities() {
             leaves.forEach(l => l.status = '승인');
 
@@ -1626,8 +1695,6 @@
 
                 if (candidates.length === 0) break;
 
-                // 정렬 결과 candidates[0]이 먼저 대기(초과)로 전환됨
-                // 점수 낮을수록 먼저 탈락: 0 = 특별외박/특별외출(최강 아님), 1 = 일반, 2 = 최강
                 const getTierScore = (item) => {
                     if (item.priorityStrong) return 2;
                     if (item.subType === '특별외박' || item.subType === '특별외출') return 0;
