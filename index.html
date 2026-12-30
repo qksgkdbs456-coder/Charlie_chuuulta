@@ -2,15 +2,14 @@
 <html lang="ko">
 <head>
     <script>
-    (function() {
-        const userAgent = navigator.userAgent.toLowerCase();
-        if (userAgent.includes('kakaotalk')) {
-            const targetUrl = window.location.href;
-            // 카카오톡 전용 외부 브라우저 강제 호출 스킴
-            window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(targetUrl);
-        }
-    })();
-</script>
+        (function() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            if (userAgent.includes('kakaotalk')) {
+                const targetUrl = window.location.href;
+                window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(targetUrl);
+            }
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -399,12 +398,10 @@
             totalTroops: 100,
             totalRate: 20,
             vacationRate: 15,
-            // 휴가 전용 오픈/기간/마감
             vacOpen: false,
             vacStartDate: '',
             vacEndDate: '',
             vacDeadlineAt: '',
-            // 외출·외박·면회 전용 오픈/기간/마감
             outOpen: false,
             outStartDate: '',
             outEndDate: '',
@@ -506,10 +503,18 @@
             updatePeriodBannerUI();
         }
 
+        function getLocalTodayString() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         function initDates() {
-            const today = new Date().toISOString().split('T')[0];
-            if (!document.getElementById('start-date').value) document.getElementById('start-date').value = today;
-            if (!document.getElementById('end-date').value) document.getElementById('end-date').value = today;
+            const today = getLocalTodayString();
+            document.getElementById('start-date').value = today;
+            document.getElementById('end-date').value = today;
         }
 
         function toggleGroupInputs(prefix) {
@@ -553,7 +558,6 @@
             toggleGroupInputs('out');
         }
 
-        // 휴가 vs 외출·외박·면회 개별 검증
         function checkSubmissionAllowed(leaveType, startDateStr) {
             if (isAdmin) return { allowed: true, reason: '' };
 
@@ -643,8 +647,6 @@
                 subType: document.getElementById('sub-leave-type').value,
                 destination: document.getElementById('destination').value,
                 accommodation: document.getElementById('accommodation').value,
-                startDate: document.getElementById('start-date').value,
-                endDate: document.getElementById('end-date').value,
                 tmoUse: document.querySelector('input[name="tmo-use"]:checked')?.value || 'N',
                 tmoStartFrom: document.getElementById('tmo-start-from').value,
                 tmoStartTo: document.getElementById('tmo-start-to').value,
@@ -670,8 +672,6 @@
                     }
                     if (draft.destination) document.getElementById('destination').value = draft.destination;
                     if (draft.accommodation) document.getElementById('accommodation').value = draft.accommodation;
-                    if (draft.startDate) document.getElementById('start-date').value = draft.startDate;
-                    if (draft.endDate) document.getElementById('end-date').value = draft.endDate;
                     if (draft.tmoUse) {
                         const radio = document.querySelector(`input[name="tmo-use"][value="${draft.tmoUse}"]`);
                         if (radio) radio.checked = true;
@@ -686,6 +686,7 @@
                     console.error("임시 저장 데이터 로드 오류", e);
                 }
             }
+            initDates();
         }
 
         function getLeaveHeadcount(leave) {
