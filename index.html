@@ -1472,11 +1472,8 @@
                             <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${target.status || '승인'}</span>
                         </div>
                         <textarea id="leave-format-preview" readonly class="w-full h-60 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono leading-relaxed focus:outline-none">${formattedText}</textarea>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="copyPreviewText()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
-                                <i class="fa-regular fa-copy"></i> 복사하기
-                            </button>
-                            <button type="button" onclick="closeFormatModal()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-xl text-xs font-bold">
+                        <div class="flex">
+                            <button type="button" onclick="closeFormatModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-xl text-xs font-bold">
                                 닫기
                             </button>
                         </div>
@@ -1487,14 +1484,6 @@
             div.id = 'format-modal';
             div.innerHTML = html;
             document.body.appendChild(div);
-        }
-
-        function copyPreviewText() {
-            const ta = document.getElementById('leave-format-preview');
-            if (!ta || !ta.value.trim()) return;
-            navigator.clipboard.writeText(ta.value).then(() => {
-                alert("양식이 복사되었습니다!");
-            });
         }
 
         function closeFormatModal() {
