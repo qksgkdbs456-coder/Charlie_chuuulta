@@ -94,7 +94,7 @@
         
         <!-- [1] 사용자 페이지 (신청서 작성) -->
         <div id="user-page" class="space-y-6 min-w-0">
-            <!-- 휴가 / 외출·외박 접수 상태 배너 -->
+            <!-- 휴가 / 외출·외박 1차·2차 접수 상태 배너 -->
             <div id="period-status-banner" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 space-y-2 min-w-0">
                 <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
                     <span class="text-xs sm:text-sm font-bold text-slate-800">출타 신청 접수 현황</span>
@@ -108,7 +108,7 @@
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 min-w-0">
                 <div class="border-b border-slate-100 pb-3 mb-5">
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900">출타 신청서 작성</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">휴가와 외출·외박의 신청 기간 및 마감일시가 각각 적용됩니다. 이름을 입력하면 최근 정보가 자동 입력됩니다.</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">휴가와 외출·외박(1차/2차)의 신청 기간 및 마감일시가 각각 적용됩니다. 이름을 입력하면 최근 정보가 자동 입력됩니다.</p>
                 </div>
                 
                 <form id="leave-form" onsubmit="handleFormSubmit(event)" class="space-y-4 min-w-0">
@@ -245,7 +245,7 @@
                 <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-emerald-600"></i> 관리자 페이지
                 </h2>
-                <p class="text-xs text-slate-500 mt-1">휴가와 외출·외박의 신청 오픈·기간·마감일시를 각각 따로 설정하고, 부대 정원 및 복사 양식을 관리합니다.</p>
+                <p class="text-xs text-slate-500 mt-1">휴가와 외출·외박(1차/2차)의 신청 오픈·기간·마감일시를 각각 따로 설정하고, 부대 정원 및 복사 양식을 관리합니다.</p>
             </div>
 
             <!-- 관리자 기능 전환 탭 버튼 -->
@@ -287,28 +287,54 @@
                     </div>
                 </div>
 
-                <!-- [외출·외박·면회] 오픈 및 허용 기간 / 마감일시 -->
+                <!-- [외출·외박·면회 1차] 오픈 및 허용 기간 / 마감일시 -->
                 <div class="p-3 sm:p-4 bg-amber-50/70 rounded-xl border border-amber-200 space-y-3 min-w-0 overflow-hidden">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-xs sm:text-sm font-bold text-amber-950 leading-snug"><i class="fa-solid fa-door-open text-amber-600 mr-1"></i> 외출·외박·면회 신청 설정</h3>
+                        <h3 class="text-xs sm:text-sm font-bold text-amber-950 leading-snug"><i class="fa-solid fa-door-open text-amber-600 mr-1"></i> 외출·외박·면회 1차 설정</h3>
                         <label class="flex items-center gap-1.5 text-xs font-bold text-amber-900 cursor-pointer shrink-0">
-                            <input type="checkbox" id="set-out-open" onchange="toggleGroupInputs('out')"> 외출·외박 오픈
+                            <input type="checkbox" id="set-out1-open" onchange="toggleGroupInputs('out1')"> 1차 오픈
                         </label>
                     </div>
-                    <div id="out-inputs-box" class="space-y-2.5 pt-1 min-w-0">
+                    <div id="out1-inputs-box" class="space-y-2.5 pt-1 min-w-0">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
                             <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
-                                <label class="block text-xs font-bold text-slate-700">허용 출발일 시작</label>
-                                <input type="date" id="set-out-start-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                                <label class="block text-xs font-bold text-slate-700">1차 허용 출발일 시작</label>
+                                <input type="date" id="set-out1-start-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
                             </div>
                             <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
-                                <label class="block text-xs font-bold text-slate-700">허용 출발일 종료</label>
-                                <input type="date" id="set-out-end-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                                <label class="block text-xs font-bold text-slate-700">1차 허용 출발일 종료</label>
+                                <input type="date" id="set-out1-end-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
                             </div>
                         </div>
                         <div class="bg-white p-2.5 rounded-xl border border-amber-200/80 space-y-1 min-w-0 overflow-hidden">
-                            <label class="block text-xs font-bold text-rose-700">외출·외박 신청 마감일시</label>
-                            <input type="datetime-local" id="set-out-deadline-at" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
+                            <label class="block text-xs font-bold text-rose-700">1차 신청 마감일시</label>
+                            <input type="datetime-local" id="set-out1-deadline-at" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- [외출·외박·면회 2차] 오픈 및 허용 기간 / 마감일시 -->
+                <div class="p-3 sm:p-4 bg-orange-50/70 rounded-xl border border-orange-200 space-y-3 min-w-0 overflow-hidden">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-bold text-orange-950 leading-snug"><i class="fa-solid fa-door-closed text-orange-600 mr-1"></i> 외출·외박·면회 2차 설정</h3>
+                        <label class="flex items-center gap-1.5 text-xs font-bold text-orange-900 cursor-pointer shrink-0">
+                            <input type="checkbox" id="set-out2-open" onchange="toggleGroupInputs('out2')"> 2차 오픈
+                        </label>
+                    </div>
+                    <div id="out2-inputs-box" class="space-y-2.5 pt-1 min-w-0">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
+                            <div class="bg-white p-2.5 rounded-xl border border-orange-200/80 space-y-1 min-w-0 overflow-hidden">
+                                <label class="block text-xs font-bold text-slate-700">2차 허용 출발일 시작</label>
+                                <input type="date" id="set-out2-start-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-orange-200/80 space-y-1 min-w-0 overflow-hidden">
+                                <label class="block text-xs font-bold text-slate-700">2차 허용 출발일 종료</label>
+                                <input type="date" id="set-out2-end-date" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                            </div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-orange-200/80 space-y-1 min-w-0 overflow-hidden">
+                            <label class="block text-xs font-bold text-rose-700">2차 신청 마감일시</label>
+                            <input type="datetime-local" id="set-out2-deadline-at" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] sm:text-xs bg-white">
                         </div>
                     </div>
                 </div>
@@ -348,7 +374,7 @@
                 </div>
             </div>
 
-            <!-- TAB B: 출타자 정보 복사 (11개 세부 카테고리 + 동일인/전우조 묶음 정렬) -->
+            <!-- TAB B: 출타자 정보 복사 (차수별 기간 필터 + 11개 세부 카테고리) -->
             <div id="admin-subtab-copy" class="hidden space-y-4 min-w-0">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3 min-w-0">
                     <div class="flex flex-wrap justify-between items-center gap-2">
@@ -371,6 +397,17 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- 차수별/설정별 기준 기간 필터 -->
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100">
+                        <span class="text-[11px] font-bold text-slate-500 mr-1">기준 기간:</span>
+                        <button type="button" id="copy-scope-month" onclick="setCopyScope('month')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white">월별/전체</button>
+                        <button type="button" id="copy-scope-vac" onclick="setCopyScope('vac')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-800 hover:bg-blue-100">휴가 설정 기간</button>
+                        <button type="button" id="copy-scope-out1" onclick="setCopyScope('out1')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-900 hover:bg-amber-100">외출·외박 1차</button>
+                        <button type="button" id="copy-scope-out2" onclick="setCopyScope('out2')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-50 text-orange-900 hover:bg-orange-100">외출·외박 2차</button>
+                        <span id="copy-scope-range-hint" class="text-[10px] text-slate-500 ml-auto"></span>
+                    </div>
+
                     <p class="text-[11px] text-slate-500">전우조는 개별로 관리·경쟁하지만, 복사 양식에서는 같은 그룹(`buddyGroupId`)끼리 기존처럼 한 블록으로 묶어 출력됩니다.</p>
                 </div>
 
@@ -402,10 +439,14 @@
             vacStartDate: '',
             vacEndDate: '',
             vacDeadlineAt: '',
-            outOpen: false,
-            outStartDate: '',
-            outEndDate: '',
-            outDeadlineAt: ''
+            out1Open: false,
+            out1StartDate: '',
+            out1EndDate: '',
+            out1DeadlineAt: '',
+            out2Open: false,
+            out2StartDate: '',
+            out2EndDate: '',
+            out2DeadlineAt: ''
         };
         let adminPassword = localStorage.getItem('chulta_admin_pw') || '1234';
         let leaves = [];
@@ -415,6 +456,7 @@
         let copyYear = new Date().getFullYear();
         let copyMonth = new Date().getMonth();
         let isCopyAllMonths = false;
+        let copyScope = 'month';
         let currentCategoryTab = '휴가';
 
         const SUB_TYPE_OPTIONS = {
@@ -444,7 +486,6 @@
             refreshLatestServerData();
         };
 
-        // 가장 최근(id 기준) 장병 정보(군번/계급/연락처) 조회
         function findLatestSoldierProfile(nameInput) {
             const target = (nameInput || '').trim();
             if (!target) return null;
@@ -478,7 +519,6 @@
             return latest;
         }
 
-        // 가장 최근(id 기준) 면회객 정보(관계/연락처/생년월일/주소) 조회
         function findLatestVisitorProfile(nameInput) {
             const target = (nameInput || '').trim();
             if (!target) return null;
@@ -561,6 +601,7 @@
                 leaves = loaded;
                 recalculateCapacities();
                 if (isAdmin) {
+                    updateCopyScopeButtons();
                     renderCopyCategoryTabs();
                     generateCategoryCopyTexts();
                 }
@@ -592,10 +633,22 @@
             if (data.vacEndDate !== undefined) settings.vacEndDate = data.vacEndDate || '';
             if (data.vacDeadlineAt !== undefined) settings.vacDeadlineAt = data.vacDeadlineAt || '';
 
-            if (data.outOpen !== undefined) settings.outOpen = !!data.outOpen;
-            if (data.outStartDate !== undefined) settings.outStartDate = data.outStartDate || '';
-            if (data.outEndDate !== undefined) settings.outEndDate = data.outEndDate || '';
-            if (data.outDeadlineAt !== undefined) settings.outDeadlineAt = data.outDeadlineAt || '';
+            if (data.out1Open !== undefined) settings.out1Open = !!data.out1Open;
+            else if (data.outOpen !== undefined) settings.out1Open = !!data.outOpen;
+
+            if (data.out1StartDate !== undefined) settings.out1StartDate = data.out1StartDate || '';
+            else if (data.outStartDate !== undefined) settings.out1StartDate = data.outStartDate || '';
+
+            if (data.out1EndDate !== undefined) settings.out1EndDate = data.out1EndDate || '';
+            else if (data.outEndDate !== undefined) settings.out1EndDate = data.outEndDate || '';
+
+            if (data.out1DeadlineAt !== undefined) settings.out1DeadlineAt = data.out1DeadlineAt || '';
+            else if (data.outDeadlineAt !== undefined) settings.out1DeadlineAt = data.outDeadlineAt || '';
+
+            if (data.out2Open !== undefined) settings.out2Open = !!data.out2Open;
+            if (data.out2StartDate !== undefined) settings.out2StartDate = data.out2StartDate || '';
+            if (data.out2EndDate !== undefined) settings.out2EndDate = data.out2EndDate || '';
+            if (data.out2DeadlineAt !== undefined) settings.out2DeadlineAt = data.out2DeadlineAt || '';
 
             if (data.adminPassword !== undefined) {
                 adminPassword = data.adminPassword;
@@ -603,6 +656,7 @@
             }
             syncSettingsInputs();
             updatePeriodBannerUI();
+            if (isAdmin) updateCopyScopeButtons();
         }
 
         function getLocalTodayString() {
@@ -636,72 +690,49 @@
             if (totalRateInput) totalRateInput.value = settings.totalRate;
             if (vacRateInput) vacRateInput.value = settings.vacationRate;
 
-            const vacOpenEl = document.getElementById('set-vac-open');
-            const vacStartEl = document.getElementById('set-vac-start-date');
-            const vacEndEl = document.getElementById('set-vac-end-date');
-            const vacDeadlineEl = document.getElementById('set-vac-deadline-at');
+            const setGroup = (prefix, openVal, startVal, endVal, dlVal) => {
+                const openEl = document.getElementById(`set-${prefix}-open`);
+                const startEl = document.getElementById(`set-${prefix}-start-date`);
+                const endEl = document.getElementById(`set-${prefix}-end-date`);
+                const dlEl = document.getElementById(`set-${prefix}-deadline-at`);
+                if (openEl) openEl.checked = !!openVal;
+                if (startEl) startEl.value = startVal || '';
+                if (endEl) endEl.value = endVal || '';
+                if (dlEl) dlEl.value = dlVal || '';
+                toggleGroupInputs(prefix);
+            };
 
-            if (vacOpenEl) vacOpenEl.checked = !!settings.vacOpen;
-            if (vacStartEl) vacStartEl.value = settings.vacStartDate || '';
-            if (vacEndEl) vacEndEl.value = settings.vacEndDate || '';
-            if (vacDeadlineEl) vacDeadlineEl.value = settings.vacDeadlineAt || '';
+            setGroup('vac', settings.vacOpen, settings.vacStartDate, settings.vacEndDate, settings.vacDeadlineAt);
+            setGroup('out1', settings.out1Open, settings.out1StartDate, settings.out1EndDate, settings.out1DeadlineAt);
+            setGroup('out2', settings.out2Open, settings.out2StartDate, settings.out2EndDate, settings.out2DeadlineAt);
+        }
 
-            const outOpenEl = document.getElementById('set-out-open');
-            const outStartEl = document.getElementById('set-out-start-date');
-            const outEndEl = document.getElementById('set-out-end-date');
-            const outDeadlineEl = document.getElementById('set-out-deadline-at');
-
-            if (outOpenEl) outOpenEl.checked = !!settings.outOpen;
-            if (outStartEl) outStartEl.value = settings.outStartDate || '';
-            if (outEndEl) outEndEl.value = settings.outEndDate || '';
-            if (outDeadlineEl) outDeadlineEl.value = settings.outDeadlineAt || '';
-
-            toggleGroupInputs('vac');
-            toggleGroupInputs('out');
+        function checkSingleWindow(label, isOpen, sDate, eDate, dlAt, startDateStr) {
+            if (!isOpen) return { ok: false, reason: `[${label}] 신청이 닫혀 있습니다.` };
+            if (sDate && startDateStr < sDate) return { ok: false, reason: `[${label}] 출발일은 ${sDate} 이후여야 합니다.` };
+            if (eDate && startDateStr > eDate) return { ok: false, reason: `[${label}] 출발일은 ${eDate} 이전이어야 합니다.` };
+            if (dlAt && new Date() > new Date(dlAt)) return { ok: false, reason: `[${label}] 신청 마감일시(${dlAt.replace('T', ' ')})가 지났습니다.` };
+            return { ok: true, reason: '' };
         }
 
         function checkSubmissionAllowed(leaveType, startDateStr) {
             if (isAdmin) return { allowed: true, reason: '' };
 
-            const isVac = (leaveType === '휴가');
-            const label = isVac ? '휴가' : '외출·외박·면회';
-            const isOpen = isVac ? settings.vacOpen : settings.outOpen;
-            const sDate = isVac ? settings.vacStartDate : settings.outStartDate;
-            const eDate = isVac ? settings.vacEndDate : settings.outEndDate;
-            const dlAt = isVac ? settings.vacDeadlineAt : settings.outDeadlineAt;
-
-            if (!isOpen) {
-                return {
-                    allowed: false,
-                    reason: `현재 관리자가 [${label}] 신청을 열어두지 않았습니다. 오픈 후 신청해 주세요.`
-                };
+            if (leaveType === '휴가') {
+                const r = checkSingleWindow('휴가', settings.vacOpen, settings.vacStartDate, settings.vacEndDate, settings.vacDeadlineAt, startDateStr);
+                return { allowed: r.ok, reason: r.reason };
             }
 
-            if (sDate && startDateStr < sDate) {
-                return {
-                    allowed: false,
-                    reason: `[${label}] 출발일은 ${sDate} 이후여야 신청할 수 있습니다.`
-                };
-            }
+            const w1 = checkSingleWindow('외출·외박·면회 1차', settings.out1Open, settings.out1StartDate, settings.out1EndDate, settings.out1DeadlineAt, startDateStr);
+            if (w1.ok) return { allowed: true, reason: '' };
 
-            if (eDate && startDateStr > eDate) {
-                return {
-                    allowed: false,
-                    reason: `[${label}] 출발일은 ${eDate} 이전이어야 신청할 수 있습니다.`
-                };
-            }
+            const w2 = checkSingleWindow('외출·외박·면회 2차', settings.out2Open, settings.out2StartDate, settings.out2EndDate, settings.out2DeadlineAt, startDateStr);
+            if (w2.ok) return { allowed: true, reason: '' };
 
-            if (dlAt) {
-                const now = new Date();
-                if (now > new Date(dlAt)) {
-                    return {
-                        allowed: false,
-                        reason: `[${label}] 신청 마감일시(${dlAt.replace('T', ' ')})가 지났습니다.`
-                    };
-                }
+            if (!settings.out1Open && !settings.out2Open) {
+                return { allowed: false, reason: '현재 관리자가 [외출·외박·면회] 신청을 열어두지 않았습니다. 오픈 후 신청해 주세요.' };
             }
-
-            return { allowed: true, reason: '' };
+            return { allowed: false, reason: `1차/2차 신청 조건에 맞지 않습니다.\n- ${w1.reason}\n- ${w2.reason}` };
         }
 
         function buildStatusRowHtml(title, isOpen, sDate, eDate, dlAt) {
@@ -736,7 +767,8 @@
             badge.textContent = isAdmin ? '관리자 권한' : '';
             details.innerHTML =
                 buildStatusRowHtml('휴가', settings.vacOpen, settings.vacStartDate, settings.vacEndDate, settings.vacDeadlineAt) +
-                buildStatusRowHtml('외출·외박·면회', settings.outOpen, settings.outStartDate, settings.outEndDate, settings.outDeadlineAt);
+                buildStatusRowHtml('외출·외박·면회 1차', settings.out1Open, settings.out1StartDate, settings.out1EndDate, settings.out1DeadlineAt) +
+                buildStatusRowHtml('외출·외박·면회 2차', settings.out2Open, settings.out2StartDate, settings.out2EndDate, settings.out2DeadlineAt);
         }
 
         function saveDraftForm() {
@@ -820,6 +852,7 @@
                 
                 recalculateCapacities();
                 if (isAdmin) {
+                    updateCopyScopeButtons();
                     renderCopyCategoryTabs();
                     generateCategoryCopyTexts();
                 }
@@ -867,6 +900,7 @@
             `;
 
             switchAdminTab('settings');
+            updateCopyScopeButtons();
             renderCopyCategoryTabs();
             generateCategoryCopyTexts();
         }
@@ -901,6 +935,7 @@
                 subSettings.classList.add('hidden');
                 subCopy.classList.remove('hidden');
                 updateAdminCopyMonthDisplay();
+                updateCopyScopeButtons();
                 renderCopyCategoryTabs();
                 generateCategoryCopyTexts();
             }
@@ -916,10 +951,15 @@
             settings.vacEndDate = document.getElementById('set-vac-end-date').value || '';
             settings.vacDeadlineAt = document.getElementById('set-vac-deadline-at').value || '';
 
-            settings.outOpen = !!document.getElementById('set-out-open').checked;
-            settings.outStartDate = document.getElementById('set-out-start-date').value || '';
-            settings.outEndDate = document.getElementById('set-out-end-date').value || '';
-            settings.outDeadlineAt = document.getElementById('set-out-deadline-at').value || '';
+            settings.out1Open = !!document.getElementById('set-out1-open').checked;
+            settings.out1StartDate = document.getElementById('set-out1-start-date').value || '';
+            settings.out1EndDate = document.getElementById('set-out1-end-date').value || '';
+            settings.out1DeadlineAt = document.getElementById('set-out1-deadline-at').value || '';
+
+            settings.out2Open = !!document.getElementById('set-out2-open').checked;
+            settings.out2StartDate = document.getElementById('set-out2-start-date').value || '';
+            settings.out2EndDate = document.getElementById('set-out2-end-date').value || '';
+            settings.out2DeadlineAt = document.getElementById('set-out2-deadline-at').value || '';
 
             try {
                 await window.setDoc(window.doc(window.db, "config", "settings"), {
@@ -930,15 +970,21 @@
                     vacStartDate: settings.vacStartDate,
                     vacEndDate: settings.vacEndDate,
                     vacDeadlineAt: settings.vacDeadlineAt,
-                    outOpen: settings.outOpen,
-                    outStartDate: settings.outStartDate,
-                    outEndDate: settings.outEndDate,
-                    outDeadlineAt: settings.outDeadlineAt,
+                    out1Open: settings.out1Open,
+                    out1StartDate: settings.out1StartDate,
+                    out1EndDate: settings.out1EndDate,
+                    out1DeadlineAt: settings.out1DeadlineAt,
+                    out2Open: settings.out2Open,
+                    out2StartDate: settings.out2StartDate,
+                    out2EndDate: settings.out2EndDate,
+                    out2DeadlineAt: settings.out2DeadlineAt,
                     adminPassword: adminPassword
                 }, { merge: true });
 
                 updatePeriodBannerUI();
+                updateCopyScopeButtons();
                 recalculateCapacities();
+                renderCopyCategoryTabs();
                 generateCategoryCopyTexts();
                 alert("설정이 서버에 정상적으로 저장되어 모든 기기에 반영되었습니다.");
             } catch (error) {
@@ -968,6 +1014,47 @@
             }
         }
 
+        function setCopyScope(scope) {
+            copyScope = scope;
+            if (scope === 'vac') currentCategoryTab = '휴가';
+            else if ((scope === 'out1' || scope === 'out2') && currentCategoryTab === '휴가') {
+                currentCategoryTab = '면회';
+            }
+            updateCopyScopeButtons();
+            renderCopyCategoryTabs();
+            generateCategoryCopyTexts();
+        }
+
+        function updateCopyScopeButtons() {
+            const map = {
+                month: document.getElementById('copy-scope-month'),
+                vac: document.getElementById('copy-scope-vac'),
+                out1: document.getElementById('copy-scope-out1'),
+                out2: document.getElementById('copy-scope-out2')
+            };
+            const styles = {
+                month: { active: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white', idle: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200' },
+                vac: { active: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 text-white', idle: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-800 hover:bg-blue-100' },
+                out1: { active: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 text-white', idle: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-900 hover:bg-amber-100' },
+                out2: { active: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-600 text-white', idle: 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-50 text-orange-900 hover:bg-orange-100' }
+            };
+            Object.keys(map).forEach(k => {
+                if (map[k]) map[k].className = (copyScope === k) ? styles[k].active : styles[k].idle;
+            });
+
+            const hint = document.getElementById('copy-scope-range-hint');
+            if (!hint) return;
+            if (copyScope === 'vac') {
+                hint.textContent = `기간: ${settings.vacStartDate || '미지정'} ~ ${settings.vacEndDate || '미지정'}`;
+            } else if (copyScope === 'out1') {
+                hint.textContent = `기간: ${settings.out1StartDate || '미지정'} ~ ${settings.out1EndDate || '미지정'}`;
+            } else if (copyScope === 'out2') {
+                hint.textContent = `기간: ${settings.out2StartDate || '미지정'} ~ ${settings.out2EndDate || '미지정'}`;
+            } else {
+                hint.textContent = isCopyAllMonths ? '전체 기간' : `${copyYear}.${String(copyMonth + 1).padStart(2, '0')}`;
+            }
+        }
+
         function updateAdminCopyMonthDisplay() {
             const lbl = document.getElementById('admin-copy-month-label');
             const allBtn = document.getElementById('admin-copy-all-btn');
@@ -981,24 +1068,45 @@
         }
 
         function changeAdminCopyMonth(diff) {
+            copyScope = 'month';
             isCopyAllMonths = false;
             copyMonth += diff;
             if (copyMonth > 11) { copyMonth = 0; copyYear++; }
             else if (copyMonth < 0) { copyMonth = 11; copyYear--; }
             updateAdminCopyMonthDisplay();
+            updateCopyScopeButtons();
             renderCopyCategoryTabs();
             generateCategoryCopyTexts();
         }
 
         function toggleAdminCopyAllMonths() {
+            copyScope = 'month';
             isCopyAllMonths = !isCopyAllMonths;
             updateAdminCopyMonthDisplay();
+            updateCopyScopeButtons();
             renderCopyCategoryTabs();
             generateCategoryCopyTexts();
         }
 
         function getFilteredLeavesForCopy() {
             let filtered = leaves.filter(l => l.status === '승인');
+
+            if (copyScope === 'vac') {
+                const s = settings.vacStartDate || '';
+                const e = settings.vacEndDate || '';
+                return filtered.filter(l => (!s || l.startDate >= s) && (!e || l.startDate <= e));
+            }
+            if (copyScope === 'out1') {
+                const s = settings.out1StartDate || '';
+                const e = settings.out1EndDate || '';
+                return filtered.filter(l => (!s || l.startDate >= s) && (!e || l.startDate <= e));
+            }
+            if (copyScope === 'out2') {
+                const s = settings.out2StartDate || '';
+                const e = settings.out2EndDate || '';
+                return filtered.filter(l => (!s || l.startDate >= s) && (!e || l.startDate <= e));
+            }
+
             if (!isCopyAllMonths) {
                 const ymPrefix = `${copyYear}-${String(copyMonth + 1).padStart(2, '0')}`;
                 filtered = filtered.filter(l => {
@@ -1094,6 +1202,96 @@
             }
         }
 
+        function formatLeaveCopyBlock(l, category, buddyGroupMembers) {
+            const cat = category || l.subType || l.type || '휴가';
+
+            if (cat.includes('전우조')) {
+                const members = (buddyGroupMembers && buddyGroupMembers.length > 0) ? buddyGroupMembers : [l];
+                const lead = members[0];
+                const isOuting = lead.type === '외출';
+                const dateLine = isOuting
+                    ? `외출일자: ${formatShortDate(lead.startDate)}`
+                    : `외박일자: ${formatShortDate(lead.startDate)} ~ ${formatShortDate(lead.endDate)}`;
+
+                let lines = [`[${cat}]`];
+                const allMembers = [...members];
+                members.forEach(m => {
+                    if (Array.isArray(m.buddies) && m.buddies.length > 0) {
+                        m.buddies.forEach(b => {
+                            if (b.name && b.name.trim() !== '') allMembers.push(b);
+                        });
+                    }
+                });
+
+                allMembers.forEach(m => lines.push(`${m.rank || ''} ${m.name || ''} ${m.serial || ''}`.trim()));
+                lines.push(dateLine);
+                lines.push(`행선지: ${lead.destination || ''}`);
+                if (!isOuting && lead.accommodation) lines.push(`숙소: ${lead.accommodation}`);
+                allMembers.forEach(m => lines.push(`${m.name || ''}: ${m.phone || ''}`));
+                appendReasonIfPresent(lines, lead);
+                return lines.join('\n');
+            }
+
+            if (cat === '휴가') {
+                let lines = [
+                    '[휴가]',
+                    `${l.rank} ${l.name} ${l.serial}`,
+                    `휴가일자: ${formatDotDateRange(l.startDate, l.endDate)}`,
+                    `휴가종류: ${l.reason || ''}`,
+                    `행선지: ${l.destination || ''}`,
+                    `연락처: ${l.phone || ''}`
+                ];
+                appendTmoLines(lines, l);
+                return lines.join('\n');
+            }
+
+            if (cat === '신병위로외박') {
+                let lines = [
+                    '[신병위로외박]',
+                    `${l.rank} ${l.name} ${l.serial}`,
+                    `휴가일자: ${formatDotDateRange(l.startDate, l.endDate)}`,
+                    `행선지: ${l.destination || ''}`,
+                    `연락처: ${l.phone || ''}`
+                ];
+                appendTmoLines(lines, l);
+                return lines.join('\n');
+            }
+
+            if (cat === '면회') {
+                let visitors = l.visitors || [];
+                let visitorLines = visitors.map(v => `${v.name}${v.relation ? '(' + v.relation + ')' : ''}${v.phone ? '(' + v.phone + ')' : ''}`);
+                let birthLines = visitors.map(v => {
+                    let namePart = v.name || '';
+                    let relPart = v.relation ? `(${v.relation})` : '';
+                    let birthPart = `(${v.birth || ''})`;
+                    return `${namePart}${relPart}${birthPart}`;
+                });
+                let address = visitors.length > 0 ? (visitors.find(v => v.address)?.address || visitors[0].address || '') : '';
+                return `[면회]\n${formatSlashDate(l.startDate)}\n면회자: ${l.rank} ${l.name} ${l.serial}\n(${l.phone || ''})\n면회객:\n${visitorLines.join('\n')}\n주소:${address}\n면회객 생년월일:\n${birthLines.join('\n')}`;
+            }
+
+            const isOuting = l.type === '외출';
+            const dateLine = isOuting
+                ? `외출일자: ${formatShortDate(l.startDate)}`
+                : `외박일자: ${formatShortDate(l.startDate)} ~ ${formatShortDate(l.endDate)}`;
+            const visitors = l.visitors || [];
+            const vNames = visitors.map(v => `${v.name || ''}(${v.relation || ''})`).join(', ');
+            const vPhones = visitors.map(v => v.phone || '').join(', ');
+
+            let lines = [
+                `[${cat}]`,
+                `${l.rank} ${l.name} ${l.serial}`,
+                `연락처 : ${l.phone || ''}`,
+                dateLine,
+                `면회객 : ${vNames}`,
+                `면회객 연락처 : ${vPhones}`,
+                `행선지 : ${l.destination || ''}`
+            ];
+            if (!isOuting && l.accommodation) lines.push(`숙소 : ${l.accommodation}`);
+            appendReasonIfPresent(lines, l);
+            return lines.join('\n');
+        }
+
         function buildCopyGroups(catList, cat, sortMode) {
             if (cat.includes('전우조')) {
                 const map = new Map();
@@ -1152,98 +1350,22 @@
             const textareaElem = document.getElementById('category-copy-textarea');
             if (!titleElem || !textareaElem) return;
 
+            const scopeLabel = copyScope === 'vac' ? ' / 휴가기간' : (copyScope === 'out1' ? ' / 1차' : (copyScope === 'out2' ? ' / 2차' : ''));
             const sortMode = document.getElementById('copy-sort-mode')?.value || 'date_grouped';
             const baseList = getFilteredLeavesForCopy();
             const catList = getLeavesByCategory(baseList, currentCategoryTab);
             const groups = buildCopyGroups(catList, currentCategoryTab, sortMode);
 
-            titleElem.innerText = `[${currentCategoryTab}] 복사 양식`;
+            titleElem.innerText = `[${currentCategoryTab}${scopeLabel}] 복사 양식`;
 
             const blocks = [];
-
             groups.forEach(g => {
                 if (currentCategoryTab.includes('전우조')) {
-                    const lead = g.lead;
-                    const isOuting = lead.type === '외출';
-                    const dateLine = isOuting
-                        ? `외출일자: ${formatShortDate(lead.startDate)}`
-                        : `외박일자: ${formatShortDate(lead.startDate)} ~ ${formatShortDate(lead.endDate)}`;
-
-                    let lines = [`[${currentCategoryTab}]`];
-                    const allMembers = [...g.members];
-                    g.members.forEach(m => {
-                        if (Array.isArray(m.buddies) && m.buddies.length > 0) {
-                            m.buddies.forEach(b => {
-                                if (b.name && b.name.trim() !== '') allMembers.push(b);
-                            });
-                        }
-                    });
-
-                    allMembers.forEach(m => lines.push(`${m.rank || ''} ${m.name || ''} ${m.serial || ''}`.trim()));
-                    lines.push(dateLine);
-                    lines.push(`행선지: ${lead.destination || ''}`);
-                    if (!isOuting && lead.accommodation) lines.push(`숙소: ${lead.accommodation}`);
-                    allMembers.forEach(m => lines.push(`${m.name || ''}: ${m.phone || ''}`));
-                    appendReasonIfPresent(lines, lead);
-                    blocks.push(lines.join('\n'));
+                    blocks.push(formatLeaveCopyBlock(g.lead, currentCategoryTab, g.members));
                     return;
                 }
-
                 g.members.forEach(l => {
-                    if (currentCategoryTab === '휴가') {
-                        let lines = [
-                            '[휴가]',
-                            `${l.rank} ${l.name} ${l.serial}`,
-                            `휴가일자: ${formatDotDateRange(l.startDate, l.endDate)}`,
-                            `휴가종류: ${l.reason || ''}`,
-                            `행선지: ${l.destination || ''}`,
-                            `연락처: ${l.phone || ''}`
-                        ];
-                        appendTmoLines(lines, l);
-                        blocks.push(lines.join('\n'));
-                    } else if (currentCategoryTab === '신병위로외박') {
-                        let lines = [
-                            '[신병위로외박]',
-                            `${l.rank} ${l.name} ${l.serial}`,
-                            `휴가일자: ${formatDotDateRange(l.startDate, l.endDate)}`,
-                            `행선지: ${l.destination || ''}`,
-                            `연락처: ${l.phone || ''}`
-                        ];
-                        appendTmoLines(lines, l);
-                        blocks.push(lines.join('\n'));
-                    } else if (currentCategoryTab === '면회') {
-                        let visitors = l.visitors || [];
-                        let visitorLines = visitors.map(v => `${v.name}${v.relation ? '(' + v.relation + ')' : ''}${v.phone ? '(' + v.phone + ')' : ''}`);
-                        let birthLines = visitors.map(v => {
-                            let namePart = v.name || '';
-                            let relPart = v.relation ? `(${v.relation})` : '';
-                            let birthPart = `(${v.birth || ''})`;
-                            return `${namePart}${relPart}${birthPart}`;
-                        });
-                        let address = visitors.length > 0 ? (visitors.find(v => v.address)?.address || visitors[0].address || '') : '';
-                        blocks.push(`[면회]\n${formatSlashDate(l.startDate)}\n면회자: ${l.rank} ${l.name} ${l.serial}\n(${l.phone || ''})\n면회객:\n${visitorLines.join('\n')}\n주소:${address}\n면회객 생년월일:\n${birthLines.join('\n')}`);
-                    } else {
-                        const isOuting = l.type === '외출';
-                        const dateLine = isOuting
-                            ? `외출일자: ${formatShortDate(l.startDate)}`
-                            : `외박일자: ${formatShortDate(l.startDate)} ~ ${formatShortDate(l.endDate)}`;
-                        const visitors = l.visitors || [];
-                        const vNames = visitors.map(v => `${v.name || ''}(${v.relation || ''})`).join(', ');
-                        const vPhones = visitors.map(v => v.phone || '').join(', ');
-
-                        let lines = [
-                            `[${currentCategoryTab}]`,
-                            `${l.rank} ${l.name} ${l.serial}`,
-                            `연락처 : ${l.phone || ''}`,
-                            dateLine,
-                            `면회객 : ${vNames}`,
-                            `면회객 연락처 : ${vPhones}`,
-                            `행선지 : ${l.destination || ''}`
-                        ];
-                        if (!isOuting && l.accommodation) lines.push(`숙소 : ${l.accommodation}`);
-                        appendReasonIfPresent(lines, l);
-                        blocks.push(lines.join('\n'));
-                    }
+                    blocks.push(formatLeaveCopyBlock(l, currentCategoryTab));
                 });
             });
 
@@ -1326,6 +1448,60 @@
             renderCalendarGrid();
         }
 
+        function openLeaveFormatModal(firebaseId, category) {
+            const target = leaves.find(l => l.firebaseId === firebaseId);
+            if (!target) return;
+
+            const cat = category || target.subType || target.type || '휴가';
+            let buddyMembers = [target];
+            if (cat.includes('전우조') && target.buddyGroupId) {
+                buddyMembers = leaves
+                    .filter(l => l.buddyGroupId === target.buddyGroupId)
+                    .sort((a, b) => (a.isBuddyLeader ? -1 : 1) - (b.isBuddyLeader ? -1 : 1));
+            }
+
+            const formattedText = formatLeaveCopyBlock(target, cat, buddyMembers);
+            const existing = document.getElementById('format-modal');
+            if (existing) existing.remove();
+
+            const html = `
+                <div class="fixed inset-0 bg-black/70 flex items-center justify-center z-[70] p-4" onclick="closeFormatModal()">
+                    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-3.5 shadow-2xl" onclick="event.stopPropagation()">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                            <h4 class="font-bold text-slate-900 text-sm">${target.rank} ${target.name} 신청 내역 확인</h4>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${target.status || '승인'}</span>
+                        </div>
+                        <textarea id="leave-format-preview" readonly class="w-full h-60 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono leading-relaxed focus:outline-none">${formattedText}</textarea>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="copyPreviewText()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> 복사하기
+                            </button>
+                            <button type="button" onclick="closeFormatModal()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-xl text-xs font-bold">
+                                닫기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const div = document.createElement('div');
+            div.id = 'format-modal';
+            div.innerHTML = html;
+            document.body.appendChild(div);
+        }
+
+        function copyPreviewText() {
+            const ta = document.getElementById('leave-format-preview');
+            if (!ta || !ta.value.trim()) return;
+            navigator.clipboard.writeText(ta.value).then(() => {
+                alert("양식이 복사되었습니다!");
+            });
+        }
+
+        function closeFormatModal() {
+            const fm = document.getElementById('format-modal');
+            if (fm) fm.remove();
+        }
+
         function openDayDetailModal(dStr) {
             currentOpenDetailDate = dStr;
             const active = leaves.filter(l => l.startDate <= dStr && l.endDate >= dStr);
@@ -1389,7 +1565,8 @@
                         : '';
 
                     return `
-                        <div class="p-2.5 rounded-xl border ${isStandby ? 'bg-red-50/70 border-red-200' : (isStrong ? 'bg-amber-50/60 border-amber-300' : 'bg-slate-50 border-slate-200')} flex flex-col gap-1.5 text-xs">
+                        <div onclick="openLeaveFormatModal('${item.firebaseId}', '${item.type}')"
+                            class="p-2.5 rounded-xl border ${isStandby ? 'bg-red-50/70 border-red-200' : (isStrong ? 'bg-amber-50/60 border-amber-300' : 'bg-slate-50 border-slate-200')} hover:border-emerald-500 cursor-pointer transition flex flex-col gap-1.5 text-xs">
                             <div class="flex justify-between items-center gap-2">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="font-bold ${isStandby ? 'text-red-700' : 'text-slate-900'}">${item.rank} ${item.name}</span>
@@ -1401,9 +1578,10 @@
                                 <div class="flex items-center gap-1 shrink-0">
                                     ${adminStrongBtn}
                                     ${adminDeleteBtn}
+                                    <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 ml-0.5"></i>
                                 </div>
                             </div>
-                            <div class="text-[11px] text-slate-500">${item.startDate} ~ ${item.endDate}</div>
+                            <div class="text-[11px] text-slate-500">${item.startDate} ~ ${item.endDate} · 눌러서 양식 확인</div>
                         </div>
                     `;
                 }).join('');
@@ -1467,6 +1645,7 @@
 
         function closeSubModal() {
             currentOpenDetailDate = null;
+            closeFormatModal();
             const sm = document.getElementById('sub-modal');
             if (sm) sm.remove();
         }
@@ -1850,6 +2029,7 @@
         }
 
         function closeModal() {
+            closeFormatModal();
             document.getElementById('modal-container').innerHTML = '';
         }
     </script>
